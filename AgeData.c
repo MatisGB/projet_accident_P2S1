@@ -40,6 +40,32 @@ Chainon * creationChainon(int e){
 	return n;
 }
 
+
+Chainon * insertChainonCroissant( int l, Chainon *pliste){
+  Chainon *n =creationChainon(l);
+  Chainon * p = pliste ;
+  if ( pliste == NULL ){
+    return n;
+  }
+  
+  if(n->age < pliste->age){
+    n->suivant=pliste;
+    return n;
+  }
+  while( p->suivant == NULL && p->suivant->age < n->age){
+    p=p->suivant;}
+    if(p->suivant!=NULL){
+      printf("   ICIII %c \n", p->age);
+      n->suivant = p->suivant;
+      p->suivant = n;
+      return pliste;
+    }
+    else {
+      p->suivant =n;
+      return pliste;
+    }
+}
+
 void initialisation_Liste(Chainon *p ,FILE * f){ 
     int a,b,c,d,e,w,g,h,i;
     p=creationChainon(NULL);
