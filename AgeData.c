@@ -1,5 +1,33 @@
 #include "AgeData.h"
 
+Chainon * insertChainonCroissant( int l, Chainon *pliste){
+  Chainon *n =creationChainon(l);
+  Chainon * p = pliste ;
+  if ( pliste == NULL ){
+    return n;
+  }
+  
+  if(n->age < pliste->age){
+    n->suivant=pliste;
+    return n;
+  }
+  while( p->suivant == NULL && p->suivant->age < n->age){
+    p=p->suivant;}
+    if(p->suivant!=NULL){
+      n->suivant = p->suivant;
+      p->suivant = n;
+      return pliste;
+    }
+    else {
+      p->suivant =n;
+      return pliste;
+    }
+}
+
+
+
+
+
 Chainon * rechercheAge(Chainon *pliste,int e ){
 
     chainon *n=pliste;
@@ -40,47 +68,55 @@ Chainon * creationChainon(int e){
 	return n;
 }
 
-
-Chainon * insertChainonCroissant( int l, Chainon *pliste){
-  Chainon *n =creationChainon(l);
-  Chainon * p = pliste ;
-  if ( pliste == NULL ){
-    return n;
-  }
-  
-  if(n->age < pliste->age){
-    n->suivant=pliste;
-    return n;
-  }
-  while( p->suivant == NULL && p->suivant->age < n->age){
-    p=p->suivant;}
-    if(p->suivant!=NULL){
-      printf("   ICIII %c \n", p->age);
-      n->suivant = p->suivant;
-      p->suivant = n;
-      return pliste;
-    }
-    else {
-      p->suivant =n;
-      return pliste;
-    }
-}
-
 void initialisation_Liste(Chainon *p ,FILE * f){ 
     int a,b,c,d,e,w,g,h,i;
     p=creationChainon(NULL);
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&w,&g,&h,&i)==9){ // boucle de recuperation des données du fichier 
         int age =a-h;
         if(rechercheAge(p,age)==NULL){
-            // il faut faire insertcroissant
+            p=insertChainonCroissant(age,p);
         }
         else{
-            
+            p=rechercheAge(p,age);
+           if(e==1){
+                    if(g==1){
+                        p->nmb.conducteur.homme ++;
+                }
+                    else if(g==2){
+                        p->nmb.conducteur.femme ++;
+                }
+                    else{   
+                        p->nmb.conducteur.autre ++;
+                } 
+           }
+           else if(e==2){
+                    if(g==1){
+                        p->nmb.passager.homme ++;
+                }
+                    else if(g==2){
+                        p->nmb.passager.femme ++;
+                }
+                else{
+                        p->nmb.passager.autre ++;
+                }
+                
+           }
+           else if(e==3){
+                if(g==1){
+                 p->nmb.pieton.homme ++;
+            }
+                else if(g==2){
+                 p->nmb.pieton.femme ++;
+            }
+                else{
+                 p->nmb.pieton.autre ++;
+            }
         }
 
     }
    
 
+}
 }
 
 
