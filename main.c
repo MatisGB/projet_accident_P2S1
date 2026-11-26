@@ -1,7 +1,8 @@
 #include "projet.h" 
 
+// focntion qui sert à supprimer les caractères restants dans le tampon d'entrée afin qu'ils ne perturbent pas les lectures suivantes
 
-void vide_buffer(){  // focntion qui sert à supprimer les caractères restants dans le tampon d'entrée afin qu'ils ne perturbent pas les lectures suivantes
+void vide_buffer(){  
     while(getchar()!='\n');
 }
 int max(int a ,int b ){
@@ -11,7 +12,9 @@ int max(int a ,int b ){
     else{
 
         return b;
-    }   
+    }
+
+    
 }
 
 // fonction qui intialise le tableau et qui implemente le tableau en fonction de la gravitée de l'accident et de son année 
@@ -45,7 +48,10 @@ void remplir_donnee(Annee tab[],FILE * f){
        if(tab[annee-2005].accident<b){
         tab[annee-2005].accident=b;
        }
+
     }
+   
+
 }
 
  // fonction qui demande à l'utilisateur quelles statistiques il souhaite obtenir et qui les affiche
@@ -60,7 +66,7 @@ char affiche_annee(Annee donnee[]){
     printf("De quelle année voulez-vous obtenir les statistique ? ");
     scanf("%d",&annee);
     vide_buffer();
-    }while(annee<2005 || annee>2025);
+    }while(annee<2005 || annee>2024);
     
     printf(" \n ~-~-~-~-~- année %d ~-~-~-~-~-\n\n", annee);
     printf("- nombre d'accident totaux :%d \n- nombre des differents type de sévérité : \n \t indemne : %d \n \t tué : %d \n \t blesse grave : %d \n \t blesse leger : %d \n",donnee[annee-2005].accident,donnee[annee-2005].indemne,donnee[annee-2005].tue,donnee[annee-2005].blesse_grave,donnee[annee-2005].blesse_leger);
