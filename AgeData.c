@@ -6,7 +6,7 @@ Chainon * creationChainon(){
 	if(n==NULL){
 		exit(2);
 	}
-	n->e=x;
+	n->a=x;
 	n->suivant=NULL;
 	return n;
 }
