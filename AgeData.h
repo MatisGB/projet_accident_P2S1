@@ -28,7 +28,7 @@ Chainon * insertChainonCroissant( int l, Chainon *pliste);
 Chainon * rechercheAge(Chainon *pliste,int e );
 Stat initialisationStat();
 Chainon * creationChainon(int e);
-void initialisation_Liste(Chainon *p ,FILE * f);
+Chainon* initialisation_Liste(Chainon *p ,FILE * f);
 
 
 
