@@ -3,16 +3,20 @@
 Chainon * insertChainonCroissant( int l, Chainon *pliste){
   Chainon *n =creationChainon(l);
   Chainon * p = pliste ;
+  
   if ( pliste == NULL ){
     return n;
   }
-  
+ 
   if(n->age < pliste->age){
+ 
     n->suivant=pliste;
     return n;
   }
-  while( p->suivant == NULL && p->suivant->age < n->age){
-    p=p->suivant;}
+  while( p->suivant != NULL && p->suivant->age < n->age){
+    p=p->suivant;
+//    printf(" SALUT");
+}
     if(p->suivant!=NULL){
       n->suivant = p->suivant;
       p->suivant = n;
@@ -28,14 +32,16 @@ Chainon * insertChainonCroissant( int l, Chainon *pliste){
 
 
 
+
 Chainon * rechercheAge(Chainon *pliste,int e ){
 
-    chainon *n=pliste;
+    Chainon *n=pliste;
     while(n!=NULL){
-        if(e=n->age){
+        if(e==n->age){
             return n ;
         }
-        n=n->suivant
+        n=n->suivant;
+  //      printf("cyprien a raison \n ");
     }
     return NULL;
 }
@@ -68,13 +74,15 @@ Chainon * creationChainon(int e){
 	return n;
 }
 
-void initialisation_Liste(Chainon *p ,FILE * f){ 
+Chainon * initialisation_Liste(Chainon *p ,FILE * f){ 
     int a,b,c,d,e,w,g,h,i;
-    p=creationChainon(NULL);
+    int test;
+    Chainon *t;
     while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&w,&g,&h,&i)==9){ // boucle de recuperation des données du fichier 
         int age =a-h;
+       
         if(rechercheAge(p,age)==NULL){
-            p=insertChainonCroissant(age,p);
+             p=insertChainonCroissant(age,p);
         }
         else{
             p=rechercheAge(p,age);
@@ -114,9 +122,9 @@ void initialisation_Liste(Chainon *p ,FILE * f){
         }
 
     }
-   
 
 }
+return p;
 }
 
 
@@ -135,8 +143,14 @@ int main(int argc, char ** argv){
     char temp[1000]; //pour ne pas lire la premiere ligne
 	fgets(temp,999,f);
 
+    Chainon *p=NULL;
+  p=initialisation_Liste(p,f);
 
-
+ Chainon *t=p;
+     while(t!=NULL){
+    printf("le  nombre d'homme pieton  est : %d \n",t->age);
+    t=t->suivant;
+   }
 
     fclose(f);
     return 0;
