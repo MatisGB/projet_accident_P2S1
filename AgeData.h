@@ -29,6 +29,16 @@ Chainon * rechercheAge(Chainon *pliste,int e );
 Stat initialisationStat();
 Chainon * creationChainon(int e);
 Chainon* initialisation_Liste(Chainon *p ,FILE * f);
+void debug(Chainon *p);
+Chainon * initialisation_Liste(Chainon *p ,FILE * f);
+float Statistique_tranche_age(Chainon *p);
+int Statistique_age(Chainon *p,int *total);
+char demander_cat();
+char demander_genre();
+int demander_tranche_age();
+
+
+
 
 
 
