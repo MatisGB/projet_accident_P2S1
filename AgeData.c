@@ -69,7 +69,7 @@ Chainon *creationChainon(int age) {
 int demander_tranche_age() {
     int tr_age = 0;
     do {
-        printf("Quel ecart de tranche d'age voulez-vous consulter ? (donnez un nombre > 0) : ");
+        printf("Quel écart de tranche d'age voulez-vous consulter ? (donnez un nombre d'année superieur a 0) : ");
         if (scanf("%d", &tr_age) != 1) { // scanf("%d", &tr_age) != 1 veut pas dire que l'utilisateur a rentre quelque chose different de 1 juste le scanf renvoie 1 si c'est un int et 0 sinon,donc si ca renvoi 0 on rentre dans le if.
             // petit probleme quand je mettais des caractere donc IA m'a dit de mettre ce getchar
             while (getchar() != '\n');// permet si caractere rentré de les degager du buffer si je capte bien
@@ -344,33 +344,23 @@ void afficher_pyramide(Chainon *p) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 2 && argc != 3) {
-        printf("\nErreur dans le nombre d'arguments\n");
-        printf("Utilisation : %s <fichier.csv>\n", argv[0]);
-        exit(1);
-    }
-
-    char *nom_fichier;
-    if (argc == 2) {
-        nom_fichier = argv[1];
-    } else {
-        nom_fichier = argv[2];
-    }
-
-    FILE *f = fopen(nom_fichier, "r");
-    if (f == NULL) {
-        printf("Erreur ouverture fichier\n");
-        exit(1);
-    }
-
-    char temp[1000]; // pour sauter la premiere ligne
-    fgets(temp, sizeof(temp), f);
+    if(argc!=3){
+		printf("\n erreur dans le nombre d'argument \n");
+		exit(1);
+	}
+    
+    FILE *f= fopen(argv[2],"r");
+	if(f==NULL){
+		printf("Erreur ouverture fichier \n");
+		exit(1);
+		
+	}
+    char temp[1000]; //pour ne pas lire la premiere ligne
+	fgets(temp,999,f);
 
     Chainon *p = NULL;
     p = initialisation_Liste(p, f);
 
-    //float resultat = Statistique_tranche_age(p);
-    //printf("Proportion globale retournee : %f\n", resultat);
 
     afficher_pyramide(p);
 
@@ -378,3 +368,4 @@ int main(int argc, char **argv) {
     libererListe(p);
     return 0;
 }
+
