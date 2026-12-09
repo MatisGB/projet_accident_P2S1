@@ -1,12 +1,13 @@
-#include "crashData.h"
+#include "crash_data.h"
 
-pArbre creationArbre(int a){
+pArbre creationArbre(char* a){
 	Arbre *n = malloc(sizeof(Arbre));
 	if (n==NULL){
 		exit(1);
 	}	
-	n->elmt=a;
-	n->fg=NULL;
+	n->elmt=malloc(sizeof(char)*(strlen(a)+1));
+    strcpy(n->elmt,a);
+    n->fg=NULL;
 	n->fd=NULL;
 	n->eq=0;
 	return n;
@@ -70,16 +71,16 @@ pArbre equilibrage ( pArbre a){
 	return a;
 }
 
-pArbre insertionAVL(pArbre a, char e, int *h) {
+pArbre insertionAVL(pArbre a, char *e, int *h) {
     if (a == NULL) {
         *h = 1;
         return creationArbre(e);
     }
-    else if (e < a->elmt) {  // mettre des strcmp pour compzarer les chaines de caratere 
+    else if (strcmp(e , a->elmt)<0) {  // ( ici c'est < )mettre des strcmp pour compzarer les chaines de caratere mais comment savoir si c'est superieur ou inferieur pour le mettre dans la bonne branche de l'AVL et faire les bonnes rotations
         a->fg = insertionAVL(a->fg, e, h);
         *h = -*h;
     }
-    else if (e > a->elmt) {
+    else if (strcmp(e , a->elmt)>0) { // ici c'est > 
         a->fd = insertionAVL(a->fd, e, h);
     }
     else {
@@ -105,11 +106,23 @@ pArbre insertionAVL(pArbre a, char e, int *h) {
     return a;
 }
 
-AVL * initialisationAVL(FILE * f){
-	Arbre * pArbre = NULL;
+void afficheInfixe(pArbre a){
+    if(a!=NULL){
+        afficheInfixe(a->fg);
+        printf("%s eq=%s \n", a->elmt , a->eq);
+        afficheInfixe(a->fd);
+    }
+
+}
+
+pArbre * initialisationAVL(FILE * f){
+	Arbre * a = NULL;
+    int e;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&w,&g,&h,&i)==9){
-		char[50] =
-	
+		char[50] x = intVersChaine(a, x, sizeof(x)) ; // avec a le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
+        char[50] y = intVersChaine(b, y, sizeof(y)) ; // avec b la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        char[50] nmb = concatenerChaines(x, y);
+        a=insertionAVL(a, nmb, &e);
 	
 	
 	}
