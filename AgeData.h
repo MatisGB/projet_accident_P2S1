@@ -36,4 +36,4 @@ int Statistique_age(Chainon *p, int *total, char genre, char rep, char cat);
 float Statistique_tranche_age(Chainon *p);
 
 
-void afficher_pyramide(Chainon *p);
+void affiche_stat(Chainon *p);
