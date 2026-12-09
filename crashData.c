@@ -1,4 +1,4 @@
-#include "crash_data.h"
+#include "crashData.h"
 
 pArbre creationArbre(char* a){
 	Arbre *n = malloc(sizeof(Arbre));
@@ -12,6 +12,28 @@ pArbre creationArbre(char* a){
 	n->eq=0;
 	return n;
 }
+
+int max(int a, int b){
+	if(a>b){
+		return a;
+	}
+	else{
+		return b;
+	}
+}
+
+int min( int a, int b , int c){
+	if(a<b && a<c){
+		return a;
+	} 
+	else if (a>b && c>b){
+		return b;
+	}
+	else{
+		return c;
+	}
+}
+
 
 pArbre rotationDroite(pArbre a){
 	int eq_a;
@@ -117,16 +139,14 @@ void afficheInfixe(pArbre a){
 
 pArbre * initialisationAVL(FILE * f){
 	Arbre * a = NULL;
-    int e;
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&a,&b,&c,&d,&e,&w,&g,&h,&i)==9){
-		char[50] x = intVersChaine(a, x, sizeof(x)) ; // avec a le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
-        char[50] y = intVersChaine(b, y, sizeof(y)) ; // avec b la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
-        char[50] nmb = concatenerChaines(x, y);
+	int e;
+    	int l, m, n, o, p, q, r, s, t;
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&l,&m,&n,&o,&p,&q,&r,&s,&t)==9){
+	char x[50] = intVersChaine(l, x, sizeof(x)) ; // avec a le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
+        char y[50]  = intVersChaine(m, y, sizeof(y)) ; // avec b la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        char nmb[50]  = concatenerChaines(x, y);
         a=insertionAVL(a, nmb, &e);
-	
-	
 	}
-	
 }
 
 
@@ -185,10 +205,10 @@ int main(int argc, char ** argv){
 		scanf("%d", &a);
 	}while(a<2005 || a>2024);
 	intVersChaine(a, chaineA, sizeof(chaineA));
-	do{
+	//do{
 		printf("donnez l'ID de l'accident dont vous voulez le recapitulatif");
 		scanf("%d", &i);
-	}while(rechercheAVL  ); //a faire
+	//}while(rechercheAVL  ); //a faire
 	intVersChaine(i, chaineI, sizeof(chaineI));
 	
 	char *resultat = concatenerChaines(chaineA, chaineI);
