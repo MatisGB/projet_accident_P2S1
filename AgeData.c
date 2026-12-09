@@ -280,68 +280,46 @@ void libererListe(Chainon *p) {
 
 void debug(Chainon *p) {
     while (p != NULL) {
-        printf("Age %d : conducteur(H=%d, F=%d, A=%d)\n",
-               p->age, p->nmb.conducteur.homme, p->nmb.conducteur.femme, p->nmb.conducteur.autre);
+        printf("Age %d : conducteur(H=%d, F=%d, A=%d)\n",p->age, p->nmb.conducteur.homme, p->nmb.conducteur.femme, p->nmb.conducteur.autre);
         p = p->suivant;
     }
 }
 
 
-// Affiche la pyramide des ages pour le groupe choisi 
-void afficher_pyramide(Chainon *p) {
-    if (p == NULL) {
+
+void affiche_stat(Chainon *p){
+     if (p == NULL) {
         printf("La liste est vide.\n");
         return;
     }
-
-    // 1. L'utilisateur choisit son groupe (ex : femmes + conductrices)
+    int tranche_dage=demander_tranche_age();
     char genre = demander_genre();
     char rep = demander_general(genre);
-    char cat = '0';
+    char cat='0';
     if (rep == 'N' || rep == 'n') {
-        cat = demander_cat();
+        char cat = demander_cat();
     }
-
-    // 2. Premier passage : on compte le groupe choisi et tout le monde
     int total_groupe = 0;
     int total_tous = 0;
-    Chainon *courant = p;
+    Chainon *courant=p;
+     int total_age = 0;
     while (courant != NULL) {
-        int total_age = 0;
         total_groupe += Statistique_age(courant, &total_age, genre, rep, cat);
         total_tous += total_age;
         courant = courant->suivant;
     }
 
+
     if (total_groupe == 0) {
         printf("Aucune personne ne correspond a ce choix.\n");
         return;
     }
+    float portion_cat=((float)total_groupe/total_tous)*100.0;//cast(transformer le temps d un calcul le type de la variable)
+    printf("le pourcentage de personne du groupe : %c -> %c impliquer dans un accident est %f  ",genre,cat,portion_cat);
 
-    // 3. Phrase de resume (ex : "12.34% des personnes impliquees...")
-    printf("\n%.2f%% des personnes impliquees dans un accident font partie de ce groupe (%d sur %d).\n",
-           (float)total_groupe / total_tous * 100.0f, total_groupe, total_tous);
-
-    // 4. Deuxieme passage : une ligne par age
-    printf("\n--- Pyramide des ages (1 '|' = 0.25%% du groupe) ---\n");
-    courant = p;
-    while (courant != NULL) {
-        int total_age = 0;
-        int nb = Statistique_age(courant, &total_age, genre, rep, cat);
-
-        if (nb > 0) {
-            float pourcentage = (float)nb / total_groupe * 100.0f;
-            int nb_barres = (int)(pourcentage * 4);
-
-            printf("%3d ans | ", courant->age);
-            for (int i = 0; i < nb_barres; i++) {
-                printf("|");
-            }
-            printf(" %.3f%% (%d)\n", pourcentage, nb);
-        }
-        courant = courant->suivant;
-    }
 }
+
+
 
 int main(int argc, char **argv) {
     if(argc!=3){
@@ -362,7 +340,7 @@ int main(int argc, char **argv) {
     p = initialisation_Liste(p, f);
 
 
-    afficher_pyramide(p);
+    affiche_stat(p);
 
     fclose(f);
     libererListe(p);
