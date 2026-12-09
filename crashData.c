@@ -188,7 +188,7 @@ int main(int argc, char ** argv){
 	do{
 		printf("donnez l'ID de l'accident dont vous voulez le recapitulatif");
 		scanf("%d", &i);
-	}while(rechervheAVL a faire );
+	}while(rechercheAVL  ); //a faire
 	intVersChaine(i, chaineI, sizeof(chaineI));
 	
 	char *resultat = concatenerChaines(chaineA, chaineI);
