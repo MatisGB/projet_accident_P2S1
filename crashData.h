@@ -13,7 +13,7 @@ typedef struct arbre {
 	char* elmt;
 	struct arbre * fg;
 	struct arbre * fd;
-	Vehicule v;
+	Vehicule * v;
 	int eq;
 }Arbre;
 
@@ -36,3 +36,4 @@ int max3( int a, int b, int c);
 int min(int a, int b);
 Vehicule * creationVehicule( int a , int b);
 Vehicule * insertTrie_id(int a, int b, Vehicule *pliste);
+Vehicule * rechercheVehicule(Vehicule * pliste, int id);Vehicule *pliste);
