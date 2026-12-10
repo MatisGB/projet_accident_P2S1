@@ -1,6 +1,6 @@
 #include "crashData.h"
 
-Vehicule * insertTrie(int a, int b, Vehicule *pliste){
+Vehicule * insertTrie_id(int a, int b, Vehicule *pliste){
   Vehicule *n = creationVehicule(a,b);   // a = purpose, b = id
 
   if(pliste == NULL || b < pliste->vehicule_id){   // vide ou début
@@ -17,33 +17,7 @@ Vehicule * insertTrie(int a, int b, Vehicule *pliste){
   return pliste;
 }
 
-Chainon * insertAlphabetique(Chainon * pliste, char *m){
-	Chainon * n = creationChainon(m);
-	if(pliste==NULL){        			// liste vide
-		return creationChainon(m);
-	}
-	if(strcmp(n->mot , pliste->mot)<0){  // debut liste 
-		pliste->precedent = n;
-		n->suivant = pliste;
-		return n;
-	}
-	Chainon * p = pliste;
-	while(p->suivant != NULL && strcmp(p->suivant->mot, n-> mot)<0){  // au millieu 
-		p=p->suivant;
-	}
-	if(p->suivant != NULL){
-		p->suivant->precedent=n;
-		n->suivant = p->suivant;
-		n->precedent= p;
-		p->suivant = n;
-		}
-	else{
-		n->precedent= p;
-		p->suivant =n;	
-	}
-	
-	return pliste;	
-}
+
 
 Vehicule * creationVehicule( int a , int b){
   Vehicule * nouveau = malloc(sizeof(Vehicule));
@@ -57,29 +31,7 @@ Vehicule * creationVehicule( int a , int b){
 
 }
 
-// fonction pour insérer un chainon au début 
-Vehicule * insertDebut ( int a, int b, Vehicule *p1 ){
-  Vehicule * n= creationVehicule(a,b);
-  n->suivant=p1;
-  p1=n;
-  return p1;
-  }
-  
-//fonction pour insérer un chainon à la fin 
-Vehicule * insertFin(int a, int b, Vehicule*pliste){
-  Vehicule *n= creationVehicule(a,b);
-  if(pliste==NULL){
-    return n;
-  }
-  else{
-    Vehicule *p1= pliste ;
-    while(p1-> suivant != NULL){
-     p1=p1->suivant;
-    }
-    p1-> suivant = n;
-    return pliste;
-  }
-}
+
 
 pArbre creationArbre(char* a){
 	Arbre *n = malloc(sizeof(Arbre));
@@ -332,6 +284,3 @@ int main(int argc, char ** argv){
 
 	return 0;
 }
-
-
-
