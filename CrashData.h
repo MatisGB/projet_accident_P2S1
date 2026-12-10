@@ -23,7 +23,7 @@ void afficheInfixe(pArbre a);
 pArbre * initialisationAVL(FILE * f);
 char* concatenerChaines( char *str1, char *str2);
 void intVersChaine(int nombre, char *str, size_t tailleMax);
-pArbre insertionAVL(pArbre a, char *e, int *h) ;
+pArbre insertionAVL(pArbre a, char *e, int *h, int x, int y) ;
 pArbre equilibrage ( pArbre a);
 pArbre doubleRotationGauche(pArbre a);
 pArbre doubleRotationDroite(pArbre a);
