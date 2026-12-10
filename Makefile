@@ -1,6 +1,6 @@
 all: crashTech
 
-main.o : main.c YearData.h AgeData.h CrashData.h
+main.o : main.c YearData.h AgeData.h CrashData.h 
           gcc -o main.o -c main.c
 
 YearData.o : YearData.c YearData.h
@@ -12,7 +12,10 @@ AgeData.o : AgeData.c AgeData.h
 CrashData.o : CrashData.c CrashData.h
           gcc -o CrashData.o -c CrashData.c
 
-crashTech: main.o YearData.o AgeData.o CrashData.o
+fonction.o : fonction.c CrashData.h
+          gcc -o fonction.o -c fonction.c
+
+crashTech: main.o YearData.o AgeData.o CrashData.o fonction.o
           gcc *.o -o crashTech
 
 clean: 
