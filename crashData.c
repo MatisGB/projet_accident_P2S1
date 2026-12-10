@@ -1,5 +1,22 @@
 #include "crashData.h"
 
+Vehicule * insertTrie(int a, int b, Vehicule *pliste){
+  Vehicule *n = creationVehicule(a,b);   // a = purpose, b = id
+
+  if(pliste == NULL || b < pliste->vehicule_id){   // vide ou début
+    n->suivant = pliste;
+    return n;
+  }
+
+  Vehicule *p = pliste;
+  while(p->suivant != NULL && p->suivant->vehicule_id < b){
+    p = p->suivant;
+  }
+  n->suivant = p->suivant;   // milieu ou fin
+  p->suivant = n;
+  return pliste;
+}
+
 Chainon * insertAlphabetique(Chainon * pliste, char *m){
 	Chainon * n = creationChainon(m);
 	if(pliste==NULL){        			// liste vide
