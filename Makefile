@@ -1,3 +1,25 @@
+all: crashTech
+
+crashTech : 
+
+
+YearData.o : YearData.c YearData.h
+          gcc -o YearData.o -c YearData.c
+
+AgeData.o : AgeData.c AgeData.h
+          gcc -o AgeData.o -c AgeData.c
+
+CrashData.o : CrashData.c CrashData.h
+          gcc -o CrashData.o -c CrashData.c
+
+crashTech: YearData.o AgeData.o CrashData.o
+          gcc *.o -o crashTech
+
+clean: 
+      rm crashTech
+      rm *.o
+
+//rappel makefile
 //all: exec
 // pour creer un point o pour le make file , commande : gcc -c main.c main.o 
 // il faut le faire pour tout les fichier .c puis il faut faire l'executable
