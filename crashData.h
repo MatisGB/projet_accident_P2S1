@@ -2,10 +2,18 @@
 #include<stdlib.h>
 #include <string.h>
 
+
+typedef struct vehicule{
+	struct vehicule * suivant;
+	int purpose;
+	int vehicule_id;
+}Vehicule;
+
 typedef struct arbre {
 	char* elmt;
 	struct arbre * fg;
 	struct arbre * fd;
+	Vehicule v;
 	int eq;
 }Arbre;
 
@@ -13,7 +21,7 @@ typedef Arbre* pArbre;
 
 void afficheInfixe(pArbre a);
 pArbre * initialisationAVL(FILE * f);
-char* concatenerChaines(const char *str1, const char *str2);
+char* concatenerChaines( char *str1, char *str2);
 void intVersChaine(int nombre, char *str, size_t tailleMax);
 pArbre insertionAVL(pArbre a, char *e, int *h) ;
 pArbre equilibrage ( pArbre a);
@@ -23,4 +31,9 @@ pArbre rotationGauche(pArbre a);
 pArbre rotationDroite(pArbre a);
 pArbre creationArbre(char* a);
 int max(int a, int b);
-int min( int a, int b , int c);
+int min3( int a, int b , int c);
+int max3( int a, int b, int c);
+int min(int a, int b);
+Vehicule * creationVehicule( int a , int b);
+Vehicule * insertDebut ( int a, int b, Vehicule *p1 );
+Vehicule * insertFin(int a, int b, Vehicule*pliste);
