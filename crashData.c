@@ -1,5 +1,19 @@
 #include "crashData.h"
 
+
+Vehicule * rechercheVehicule(Vehicule * pliste, int id){
+	Vehicule * n = pliste;
+	int d ;
+	while( n != NULL){
+		d = n->vehicule_id;
+		if ( d == id ){
+			return n;
+		}
+		n=n->suivant;
+	}
+	return NULL;
+}
+
 Vehicule * insertTrie_id(int a, int b, Vehicule *pliste){
   Vehicule *n = creationVehicule(a,b);   // a = purpose, b = id
 
@@ -33,7 +47,7 @@ Vehicule * creationVehicule( int a , int b){
 
 
 
-pArbre creationArbre(char* a){
+pArbre creationArbre(char* a, int b, int c){
 	Arbre *n = malloc(sizeof(Arbre));
 	if (n==NULL){
 		exit(1);
@@ -43,124 +57,31 @@ pArbre creationArbre(char* a){
     	n->fg=NULL;
 	n->fd=NULL;
 	n->eq=0;
-	n->v=
+	n->v=insertTrie_id(b, c, NULL);
 	return n;
 }
 
-int max(int a, int b){
-	if(a>b){
-		return a;
-	}
-	else{
-		return b;
-	}
-}
-
-int min3( int a, int b , int c){
-	if(a<b && a<c){
-		return a;
-	} 
-	else if (a>b && c>b){
-		return b;
-	}
-	else{
-		return c;
-	}
-}
-
-int min(int a, int b){
-	if(a < b){
-		return a;	
-	}
-	else{
-		return b;
-	}
-}
-
-int max3( int a, int b, int c){
-	int m = a;
-	if(b > m){
-		m = b;
-	}
-	if(c > m){
-		m = c;
-	}
-	return m;
-}
 
 
-pArbre rotationDroite(pArbre a){
-	int eq_a;
-	int eq_p;
-	pArbre pivot = a->fg;
-	a->fg=pivot->fd;
-	pivot->fd=a;
-	eq_a = a->eq;
-	eq_p = pivot->eq;
-	a->eq = eq_a - max(eq_p , 0 ) + 1;
-	pivot->eq = min3( eq_a + 2 , eq_a+eq_p+2 , eq_p + 1);
-	a = pivot;
-	return a;	
-}
-
-pArbre rotationGauche(pArbre a){
-	int eq_a;
-	int eq_p;
-	pArbre pivot = a->fd;
-	a->fd=pivot->fg;
-	pivot->fg=a;
-	eq_a = a->eq;
-	eq_p = pivot->eq;
-	a->eq = eq_a - min(eq_p , 0 ) - 1;
-	pivot->eq = max3( eq_a - 2 , eq_a + eq_p-2 , eq_p - 1);
-	a = pivot;
-	return a;	
-}
-
-pArbre doubleRotationDroite(pArbre a){
-	a->fg=rotationGauche(a->fg);
-	a=rotationDroite(a);
-	return a;
-}
-
-pArbre doubleRotationGauche(pArbre a){
-	a->fd=rotationDroite(a->fd);
-	a=rotationGauche(a);
+pArbre insertionAVL(pArbre a, char *e, int *h, int x, int y) {
 	
-	return a;
-}
-
-pArbre equilibrage ( pArbre a){
-	if(a->eq==-2){
-		// rotation droite 
-		if(a->fg->eq== 1){
-			a=doubleRotationDroite(a);
-		}
-		else{
-			a=rotationDroite(a);
-		}
-	}
-	if(a->eq == 2){
-		//rotation gauche
-		a = a->fd->eq == -1 ? doubleRotationGauche(a) : rotationGauche(a);
-	}
-	return a;
-}
-
-pArbre insertionAVL(pArbre a, char *e, int *h) {
     if (a == NULL) {
         *h = 1;
-        return creationArbre(e);
+        return creationArbre(e, x ,y);
     }
-    else if (strcmp(e , a->elmt)<0) {  // ( ici c'est < )mettre des strcmp pour compzarer les chaines de caratere mais comment savoir si c'est superieur ou inferieur pour le mettre dans la bonne branche de l'AVL et faire les bonnes rotations
-        a->fg = insertionAVL(a->fg, e, h);
+    else if (strcmp(e , a->elmt)<0) {  // ( ici c'est < )mettre des strcmp pour comparer les chaines de caratere mais comment savoir si c'est superieur ou inferieur pour le mettre dans la bonne branche de l'AVL et faire les bonnes rotations
+        a->fg = insertionAVL(a->fg, e, h, x, y);
         *h = -*h;
     }
     else if (strcmp(e , a->elmt)>0) { // ici c'est > 
-        a->fd = insertionAVL(a->fd, e, h);
+        a->fd = insertionAVL(a->fd, e, h, x, y);
     }
     else {
         *h = 0;
+        rechercheVehicule(a->v, x);
+        // if(rechercheVehivule == NULL){
+        	//creer le vehicule
+        //}
         return a;
     }
 
@@ -196,51 +117,20 @@ pArbre * initialisationAVL(FILE * f){
 	int e;
     	int l, m, n, o, p, q, r, s, t;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&l,&m,&n,&o,&p,&q,&r,&s,&t)==9){
-	char x[50];
-	 intVersChaine(l, x,49) ; // avec l le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
-        char y[50];
-         intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
-        char *nmb  = concatenerChaines(x, y);
-        a=insertionAVL(a, nmb, &e);
-        
-       
-	
-        
+		char x[50];
+	 	intVersChaine(l, x,49) ; // avec l le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
+        	char y[50];
+         	intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        	char *nmb  = concatenerChaines(x, y);
+        	a=insertionAVL(a, nmb, &e, n, t);        
 	}
-	 printf("\n ---------------------\n");
+	printf("\n ---------------------\n");
         afficheInfixe(a);
 	
 }
 
 
-// Fonction pour concaténer deux chaînes
-char* concatenerChaines( char *str1, char *str2) {
-    if (str1 == NULL || str2 == NULL) {
-        return NULL;
-    }
 
-    // Calculer la longueur totale nécessaire (+1 pour le caractère nul '\0')
-   int len1 = strlen(str1);
-    int len2 = strlen(str2);
-    char *resultat = malloc(len1 + len2 + 1);
-
-    if (resultat == NULL) {
-        return NULL; // Gestion de l'échec d'allocation mémoire
-    }
-
-    // Copier la première chaîne et concaténer la seconde
-    strcpy(resultat, str1);
-    strcat(resultat, str2);
-
-    return resultat;
-}
-
-
-
-// Fonction qui prend un int et le convertit en chaîne de caractères
-void intVersChaine(int nombre, char *str, size_t tailleMax) {
-    snprintf(str, tailleMax, "%d", nombre);
-}
 
 
 int main(int argc, char ** argv){
