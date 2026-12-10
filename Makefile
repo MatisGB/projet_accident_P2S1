@@ -1,8 +1,5 @@
 all: crashTech
-
-crashTech : 
-
-
+ 
 YearData.o : YearData.c YearData.h
           gcc -o YearData.o -c YearData.c
 
@@ -16,8 +13,8 @@ crashTech: YearData.o AgeData.o CrashData.o
           gcc *.o -o crashTech
 
 clean: 
-      rm crashTech
-      rm *.o
+          rm crashTech
+          rm *.o
 
 //rappel makefile
 //all: exec
