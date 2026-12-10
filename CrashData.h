@@ -2,11 +2,20 @@
 #include<stdlib.h>
 #include <string.h>
 
+typedef struct victime{
+	struct victime * suivant;
+	int age;
+	int genre;
+	int type;
+	int gravite;
+}Victime;
+
 
 typedef struct vehicule{
 	struct vehicule * suivant;
 	int purpose;
 	int vehicule_id;
+	Victime * victimes;
 }Vehicule;
 
 typedef struct arbre {
@@ -20,7 +29,7 @@ typedef struct arbre {
 typedef Arbre* pArbre;
 
 void afficheInfixe(pArbre a);
-pArbre * initialisationAVL(FILE * f);
+pArbre initialisationAVL(FILE * f);
 char* concatenerChaines( char *str1, char *str2);
 void intVersChaine(int nombre, char *str, size_t tailleMax);
 pArbre insertionAVL(pArbre a, char *e, int *h, int x, int y) ;
@@ -37,4 +46,6 @@ int min(int a, int b);
 Vehicule * creationVehicule( int a , int b);
 Vehicule * insertTrie_id(int a, int b, Vehicule *pliste);
 Vehicule * rechercheVehicule(Vehicule * pliste, int id);
-Vehicule *pliste;
+
+Victime * ajoutVictime(Victime *pliste, int age, int genre, int type, int gravite);
+pArbre rechercheAVL(pArbre a, char *cle);
