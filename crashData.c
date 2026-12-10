@@ -1,15 +1,80 @@
 #include "crashData.h"
 
+Chainon * insertAlphabetique(Chainon * pliste, char *m){
+	Chainon * n = creationChainon(m);
+	if(pliste==NULL){        			// liste vide
+		return creationChainon(m);
+	}
+	if(strcmp(n->mot , pliste->mot)<0){  // debut liste 
+		pliste->precedent = n;
+		n->suivant = pliste;
+		return n;
+	}
+	Chainon * p = pliste;
+	while(p->suivant != NULL && strcmp(p->suivant->mot, n-> mot)<0){  // au millieu 
+		p=p->suivant;
+	}
+	if(p->suivant != NULL){
+		p->suivant->precedent=n;
+		n->suivant = p->suivant;
+		n->precedent= p;
+		p->suivant = n;
+		}
+	else{
+		n->precedent= p;
+		p->suivant =n;	
+	}
+	
+	return pliste;	
+}
+
+Vehicule * creationVehicule( int a , int b){
+  Vehicule * nouveau = malloc(sizeof(Vehicule));
+  if ( nouveau == NULL ){
+    exit(1);
+  }
+  nouveau->purpose = a;
+  nouveau->vehicule_id = b;
+  nouveau->suivant = NULL;
+  return nouveau;
+
+}
+
+// fonction pour insérer un chainon au début 
+Vehicule * insertDebut ( int a, int b, Vehicule *p1 ){
+  Vehicule * n= creationVehicule(a,b);
+  n->suivant=p1;
+  p1=n;
+  return p1;
+  }
+  
+//fonction pour insérer un chainon à la fin 
+Vehicule * insertFin(int a, int b, Vehicule*pliste){
+  Vehicule *n= creationVehicule(a,b);
+  if(pliste==NULL){
+    return n;
+  }
+  else{
+    Vehicule *p1= pliste ;
+    while(p1-> suivant != NULL){
+     p1=p1->suivant;
+    }
+    p1-> suivant = n;
+    return pliste;
+  }
+}
+
 pArbre creationArbre(char* a){
 	Arbre *n = malloc(sizeof(Arbre));
 	if (n==NULL){
 		exit(1);
 	}	
 	n->elmt=malloc(sizeof(char)*(strlen(a)+1));
-    strcpy(n->elmt,a);
-    n->fg=NULL;
+    	strcpy(n->elmt,a);
+    	n->fg=NULL;
 	n->fd=NULL;
 	n->eq=0;
+	n->v=
 	return n;
 }
 
@@ -22,7 +87,7 @@ int max(int a, int b){
 	}
 }
 
-int min( int a, int b , int c){
+int min3( int a, int b , int c){
 	if(a<b && a<c){
 		return a;
 	} 
@@ -32,6 +97,26 @@ int min( int a, int b , int c){
 	else{
 		return c;
 	}
+}
+
+int min(int a, int b){
+	if(a < b){
+		return a;	
+	}
+	else{
+		return b;
+	}
+}
+
+int max3( int a, int b, int c){
+	int m = a;
+	if(b > m){
+		m = b;
+	}
+	if(c > m){
+		m = c;
+	}
+	return m;
 }
 
 
@@ -44,7 +129,7 @@ pArbre rotationDroite(pArbre a){
 	eq_a = a->eq;
 	eq_p = pivot->eq;
 	a->eq = eq_a - max(eq_p , 0 ) + 1;
-	pivot->eq = min( eq_a - 2 , eq_a+eq_p-2 , eq_p + 1);
+	pivot->eq = min3( eq_a + 2 , eq_a+eq_p+2 , eq_p + 1);
 	a = pivot;
 	return a;	
 }
@@ -57,8 +142,8 @@ pArbre rotationGauche(pArbre a){
 	pivot->fg=a;
 	eq_a = a->eq;
 	eq_p = pivot->eq;
-	a->eq = eq_a - max(eq_p , 0 ) - 1;
-	pivot->eq = min( eq_a - 2 , eq_a+eq_p-2 , eq_p - 1);
+	a->eq = eq_a - min(eq_p , 0 ) - 1;
+	pivot->eq = max3( eq_a - 2 , eq_a + eq_p-2 , eq_p - 1);
 	a = pivot;
 	return a;	
 }
@@ -131,7 +216,7 @@ pArbre insertionAVL(pArbre a, char *e, int *h) {
 void afficheInfixe(pArbre a){
     if(a!=NULL){
         afficheInfixe(a->fg);
-        printf("%s eq=%s \n", a->elmt , a->eq);
+        printf("%s eq=%d \n", a->elmt , a->eq);
         afficheInfixe(a->fd);
     }
 
@@ -142,23 +227,32 @@ pArbre * initialisationAVL(FILE * f){
 	int e;
     	int l, m, n, o, p, q, r, s, t;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&l,&m,&n,&o,&p,&q,&r,&s,&t)==9){
-	char x[50] = intVersChaine(l, x, sizeof(x)) ; // avec a le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
-        char y[50]  = intVersChaine(m, y, sizeof(y)) ; // avec b la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
-        char nmb[50]  = concatenerChaines(x, y);
+	char x[50];
+	 intVersChaine(l, x,49) ; // avec l le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
+        char y[50];
+         intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        char *nmb  = concatenerChaines(x, y);
         a=insertionAVL(a, nmb, &e);
+        
+       
+	
+        
 	}
+	 printf("\n ---------------------\n");
+        afficheInfixe(a);
+	
 }
 
 
 // Fonction pour concaténer deux chaînes
-char* concatenerChaines(const char *str1, const char *str2) {
+char* concatenerChaines( char *str1, char *str2) {
     if (str1 == NULL || str2 == NULL) {
         return NULL;
     }
 
     // Calculer la longueur totale nécessaire (+1 pour le caractère nul '\0')
-    size_t len1 = strlen(str1);
-    size_t len2 = strlen(str2);
+   int len1 = strlen(str1);
+    int len2 = strlen(str2);
     char *resultat = malloc(len1 + len2 + 1);
 
     if (resultat == NULL) {
@@ -200,7 +294,7 @@ int main(int argc, char ** argv){
 	char chaineA[20];	// Tableau assez grand pour stocker un int standard
 	int i;
 	char chaineI[20];
-	do{
+	/*do{
 		printf("quelle année voulez vous consulter ?");
 		scanf("%d", &a);
 	}while(a<2005 || a>2024);
@@ -216,8 +310,11 @@ int main(int argc, char ** argv){
         printf("%s\n", resultat); 
         free(resultat);
     }
-
-
+	*/
+	initialisationAVL( f);
 
 	return 0;
 }
+
+
+
