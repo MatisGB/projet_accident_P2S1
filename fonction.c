@@ -9,16 +9,8 @@ int max(int a, int b){
 	}
 }
 
-int min3( int a, int b , int c){
-	if(a<b && a<c){
-		return a;
-	} 
-	else if (a>b && c>b){
-		return b;
-	}
-	else{
-		return c;
-	}
+int min3(int a, int b, int c){
+	return min(min(a, b), c);
 }
 
 int min(int a, int b){
