@@ -19,21 +19,21 @@ typedef struct chainon {
     struct chainon *suivant;
 } Chainon;
 
+void vider_buffer();
 Chainon *insertChainonCroissant(int age, Chainon *pliste);
 Chainon *rechercheAge(Chainon *pliste, int age);
 Stat initialisationStat();
 Chainon *creationChainon(int age);
 Chainon *initialisation_Liste(Chainon *p, FILE *f);
 void libererListe(Chainon *p);
-void debug(Chainon *p);
+
 
 int demander_tranche_age();
 char demander_genre();
 char demander_cat();
-char demander_general(char genre);
+char demander_general();
+char demander_choix_general();
 
-int Statistique_age(Chainon *p, int *total, char genre, char rep, char cat);
+int calculer_total_fichier(Chainon *p);
+int Statistique_age(Chainon *p, char mode, char genre, char cat);
 float Statistique_tranche_age(Chainon *p);
-
-
-void affiche_stat(Chainon *p);
