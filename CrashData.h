@@ -29,7 +29,7 @@ pArbre doubleRotationGauche(pArbre a);
 pArbre doubleRotationDroite(pArbre a);
 pArbre rotationGauche(pArbre a);
 pArbre rotationDroite(pArbre a);
-pArbre creationArbre(char* a);
+pArbre creationArbre(char* a, int b, int c);
 int max(int a, int b);
 int min3( int a, int b , int c);
 int max3( int a, int b, int c);
