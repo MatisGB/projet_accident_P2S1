@@ -1,4 +1,4 @@
-#include "projet.h" 
+#include "YearData.h" 
 
 // focntion qui sert à supprimer les caractères restants dans le tampon d'entrée afin qu'ils ne perturbent pas les lectures suivantes
 
