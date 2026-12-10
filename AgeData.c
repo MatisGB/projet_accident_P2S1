@@ -1,5 +1,11 @@
 #include "AgeData.h"
 
+
+void vider_buffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
 Chainon *insertChainonCroissant(int age, Chainon *pliste) {
     Chainon *n = creationChainon(age);
     Chainon *p = pliste;
@@ -69,169 +75,142 @@ Chainon *creationChainon(int age) {
 int demander_tranche_age() {
     int tr_age = 0;
     do {
-        printf("Quel écart de tranche d'age voulez-vous consulter ? (donnez un nombre d'année superieur a 0) : ");
-        if (scanf("%d", &tr_age) != 1) { // scanf("%d", &tr_age) != 1 veut pas dire que l'utilisateur a rentre quelque chose different de 1 juste le scanf renvoie 1 si c'est un int et 0 sinon,donc si ca renvoi 0 on rentre dans le if.
-            // petit probleme quand je mettais des caractere donc IA m'a dit de mettre ce getchar
-            while (getchar() != '\n');// permet si caractere rentré de les degager du buffer si je capte bien
-            tr_age = 0; 
+        printf("Quel ecart de tranche d'age voulez-vous consulter ? (donnez un nombre d'annees superieur a 0) : ");
+        if (scanf("%d", &tr_age) != 1) {
+            vider_buffer();
+            tr_age = 0;
+        } else if (getchar() != '\n') {
+            vider_buffer();
+            tr_age = 0;
         }
     } while (tr_age <= 0);
     return tr_age;
 }
 
 char demander_genre() {
-    char genre;
+    char genre = '0';
     do {
         printf("Pour quel genre voulez-vous voir des donnees ? (homme/femme/autre)\n");
         printf(" - tapez 'H' pour homme\n - tapez 'F' pour femme\n - tapez 'A' pour autre\n");
-        scanf(" %c", &genre);
+        if (scanf(" %c", &genre) != 1) {
+            vider_buffer();
+            genre = '0';
+        } else if (getchar() != '\n') {
+            vider_buffer();
+            genre = '0';
+        }
     } while (genre != 'h' && genre != 'H' && genre != 'f' && genre != 'F' && genre != 'a' && genre != 'A');
 
     return genre;
 }
 
 char demander_cat() {
-    char cat;
+    char cat = '0';
     do {
         printf("Pour quelle categorie de personne voulez-vous voir les donnees ? (conducteur/passager/pieton)\n");
         printf(" - tapez 'C' pour les conducteurs\n - tapez 'P' pour les passagers\n - tapez 'M' pour les pietons/marcheurs\n");
-        scanf(" %c", &cat);
+        if (scanf(" %c", &cat) != 1) {
+            vider_buffer();
+            cat = '0';
+        } else if (getchar() != '\n') {
+            vider_buffer();
+            cat = '0';
+        }
     } while (cat != 'C' && cat != 'c' && cat != 'P' && cat != 'p' && cat != 'M' && cat != 'm');
 
     return cat;
 }
 
-char demander_general(char genre) {
-    char rep;
+char demander_general() {
+    char rep = '0';
     do {
-        if (genre == 'H' || genre == 'h') {
-            printf("Voulez-vous les statistiques sur les hommes en general ? (O pour oui, N pour non)\n");
-            printf("Si vous repondez non, vous pourrez choisir une categorie parmi les hommes.\n");
-        } else if (genre == 'F' || genre == 'f') {
-            printf("Voulez-vous les statistiques sur les femmes en general ? (O pour oui, N pour non)\n");
-            printf("Si vous repondez non, vous pourrez choisir une categorie parmi les femmes.\n");
-        } else {
-            printf("Voulez-vous les statistiques sur les personnes dont on ne connait pas le genre en general ? (O pour oui, N pour non)\n");
-            printf("Si vous repondez non, vous pourrez choisir une categorie parmi ces personnes.\n");
+        printf("Voulez-vous les statistiques en general (un genre en general ou alors une categorie en general) ? (repondez O pour oui et N pour non)\n");
+        printf("Si vous repondez non, vous pourrez choisir un genre et une categorie ensemble (ex: homme-conducteur).\n");
+        if (scanf(" %c", &rep) != 1) {
+            vider_buffer();
+            rep = '0';
+        } else if (getchar() != '\n') {
+            vider_buffer();
+            rep = '0';
         }
-        scanf(" %c", &rep);
     } while (rep != 'O' && rep != 'o' && rep != 'N' && rep != 'n');
 
     return rep;
 }
 
-int Statistique_age(Chainon *p, int *total, char genre, char rep, char cat) {
-    if (p == NULL) {
-        *total = 0;
-        return 0;
-    }
-
-    int tot_homme = p->nmb.conducteur.homme + p->nmb.passager.homme + p->nmb.pieton.homme;
-    int tot_femme = p->nmb.conducteur.femme + p->nmb.passager.femme + p->nmb.pieton.femme;
-    int tot_autre = p->nmb.conducteur.autre + p->nmb.passager.autre + p->nmb.pieton.autre;
-
-    *total = tot_autre + tot_femme + tot_homme;
-
-    if (genre == 'H' || genre == 'h') {
-        if (rep == 'O' || rep == 'o') {
-            return tot_homme;
-        } else {
-            if (cat == 'C' || cat == 'c') {
-                return p->nmb.conducteur.homme;
-            } else if (cat == 'P' || cat == 'p') {
-                return p->nmb.passager.homme;
-            } else {
-                return p->nmb.pieton.homme;
-            }
+char demander_choix_general() {
+    char choix = '0';
+    do {
+        printf("Voulez-vous les statistiques generales sur le genre ou sur la categorie ? (tapez G pour genre et C pour categorie) : ");
+        if (scanf(" %c", &choix) != 1) {
+            vider_buffer();
+            choix = '0';
+        } else if (getchar() != '\n') {
+            vider_buffer();
+            choix = '0';
         }
-    } else if (genre == 'F' || genre == 'f') {
-        if (rep == 'O' || rep == 'o') {
-            return tot_femme;
-        } else {
-            if (cat == 'C' || cat == 'c') {
-                return p->nmb.conducteur.femme;
-            } else if (cat == 'P' || cat == 'p') {
-                return p->nmb.passager.femme;
-            } else {
-                return p->nmb.pieton.femme;
-            }
-        }
-    } else {
-        if (rep == 'O' || rep == 'o') {
-            return tot_autre;
-        } else {
-            if (cat == 'C' || cat == 'c') {
-                return p->nmb.conducteur.autre;
-            } else if (cat == 'P' || cat == 'p') {
-                return p->nmb.passager.autre;
-            } else {
-                return p->nmb.pieton.autre;
-            }
-        }
-    }
+    } while (choix != 'G' && choix != 'g' && choix != 'C' && choix != 'c');
+
+    return choix;
 }
 
-float Statistique_tranche_age(Chainon *p) {
+int calculer_total_fichier(Chainon *p) {
+    int total = 0;
+    while (p != NULL) {
+        total += p->nmb.conducteur.homme + p->nmb.conducteur.femme + p->nmb.conducteur.autre;
+        total += p->nmb.passager.homme   + p->nmb.passager.femme   + p->nmb.passager.autre;
+        total += p->nmb.pieton.homme     + p->nmb.pieton.femme     + p->nmb.pieton.autre;
+        p = p->suivant;
+    }
+    return total;
+}
+
+int Statistique_age(Chainon *p, char mode, char genre, char cat) {
     if (p == NULL) {
-        printf("La liste est vide.\n");
         return 0;
     }
 
-    int tr_age = demander_tranche_age();
-    char genre = demander_genre();
-    char rep = demander_general(genre);
-    char cat = '0';//valeur au pif faut juste pas que ca valide la boucle donc pas m,p ou c
-    if (rep == 'N' || rep == 'n') {
-        cat = demander_cat();
-    }
-
-    int stat_globale = 0;
-    int total_global = 0;
-    Chainon *courant = p;
-
-    printf("\n--- Statistiques par tranche d'age (ecart de %d ans) ---\n", tr_age);
-
-    while (courant != NULL) {
-        int debut = (courant->age / tr_age) * tr_age;
-        int fin = debut + tr_age - 1;
-        int stat_tranche = 0;
-        int total_tranche = 0;
-
-        while (courant != NULL && courant->age <= fin) {
-            int total_age = 0;
-            stat_tranche += Statistique_age(courant, &total_age, genre, rep, cat);
-            total_tranche += total_age;
-            courant = courant->suivant;
-        }
-
-        if (total_tranche > 0) {
-            float pourcentage = ((float)stat_tranche / total_tranche) * 100.0f;
-            printf("Tranche %d - %d ans : %d / %d (%.2f%%)\n",// quand on met %% c'est pour que lors de l'affichage on ai ...% (IA)
-                   debut, fin, stat_tranche, total_tranche, pourcentage);
-            stat_globale += stat_tranche;
-            total_global += total_tranche;
+    if (mode == 'G' || mode == 'g') {
+        if (genre == 'H' || genre == 'h') {
+            return p->nmb.conducteur.homme + p->nmb.passager.homme + p->nmb.pieton.homme;
+        } else if (genre == 'F' || genre == 'f') {
+            return p->nmb.conducteur.femme + p->nmb.passager.femme + p->nmb.pieton.femme;
+        } else {
+            return p->nmb.conducteur.autre + p->nmb.passager.autre + p->nmb.pieton.autre;
         }
     }
 
-    if (total_global == 0) {
-        printf("Aucune donnee exploitable.\n");
-        return 0.0f;
+    if (mode == 'C' || mode == 'c') {
+        if (cat == 'C' || cat == 'c') {
+            return p->nmb.conducteur.homme + p->nmb.conducteur.femme + p->nmb.conducteur.autre;
+        } else if (cat == 'P' || cat == 'p') {
+            return p->nmb.passager.homme + p->nmb.passager.femme + p->nmb.passager.autre;
+        } else {
+            return p->nmb.pieton.homme + p->nmb.pieton.femme + p->nmb.pieton.autre;
+        }
     }
 
-    float ratio_global = (float)stat_globale / total_global;
-    printf("\nTotal global : %d / %d (%.2f%%)\n",
-           stat_globale, total_global, ratio_global * 100.0f);
-
-    return ratio_global;
+    if (genre == 'H' || genre == 'h') {
+        if (cat == 'C' || cat == 'c') return p->nmb.conducteur.homme;
+        if (cat == 'P' || cat == 'p') return p->nmb.passager.homme;
+        return p->nmb.pieton.homme;
+    } else if (genre == 'F' || genre == 'f') {
+        if (cat == 'C' || cat == 'c') return p->nmb.conducteur.femme;
+        if (cat == 'P' || cat == 'p') return p->nmb.passager.femme;
+        return p->nmb.pieton.femme;
+    } else {
+        if (cat == 'C' || cat == 'c') return p->nmb.conducteur.autre;
+        if (cat == 'P' || cat == 'p') return p->nmb.passager.autre;
+        return p->nmb.pieton.autre;
+    }
 }
 
 Chainon *initialisation_Liste(Chainon *p, FILE *f) {
     int a, b, c, d, e, w, g, h, i;
     char ligne[1000];
     Chainon *t;
-
-    while (fgets(ligne, sizeof(ligne), f) != NULL) {
-        if (sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &a, &b, &c, &d, &e, &w, &g, &h, &i) == 9) {
+    while (fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &a, &b, &c, &d, &e, &w, &g, &h, &i) == 9) {
+        if (h > 0) {
             int age = a - h;
             t = rechercheAge(p, age);
             if (t == NULL) {
@@ -264,9 +243,86 @@ Chainon *initialisation_Liste(Chainon *p, FILE *f) {
                     t->nmb.pieton.autre++;
                 }
             }
+        } else if (h <= 0) {
+            fgets(ligne, 999, f);
         }
     }
     return p;
+}
+
+float Statistique_tranche_age(Chainon *p) {
+    if (p == NULL) {
+        printf("La liste est vide.\n");
+        return 0.0;
+    }
+
+    char general = demander_general();
+    char mode = 'D'; 
+    char genre = '0';
+    char categorie = '0';
+
+    if (general == 'O' || general == 'o') {
+        mode = demander_choix_general();
+        if (mode == 'G' || mode == 'g') {
+            genre = demander_genre();
+        } else {
+            categorie = demander_cat();
+        }
+    } else {
+        genre = demander_genre();
+        categorie = demander_cat();
+    }
+
+    int tr_age = demander_tranche_age();
+
+    int total_fichier = calculer_total_fichier(p);
+    if (total_fichier == 0) {
+        printf("Aucune donnee exploitable.\n");
+        return 0.0;
+    }
+
+    char *nom_genre = "";
+    if (genre == 'H' || genre == 'h') nom_genre = "hommes";
+    else if (genre == 'F' || genre == 'f') nom_genre = "femmes";
+    else if (genre == 'A' || genre == 'a') nom_genre = "personnes de genre autre";
+
+    char *nom_cat = "";
+    if (categorie == 'C' || categorie == 'c') nom_cat = "conducteurs";
+    else if (categorie == 'P' || categorie == 'p') nom_cat = "passagers";
+    else if (categorie == 'M' || categorie == 'm') nom_cat = "pietons";
+
+    int stat_globale = 0;
+    Chainon *courant = p;
+
+    printf("\n--- Statistiques par tranche d'age (ecart de %d ans) ---\n", tr_age);
+
+    while (courant != NULL) {
+        int debut = (courant->age / tr_age) * tr_age;
+        int fin = debut + tr_age - 1;
+        int stat_tranche = 0;
+
+        while (courant != NULL && courant->age <= fin) {
+            stat_tranche += Statistique_age(courant, mode, genre, categorie);
+            courant = courant->suivant;
+        }
+
+        float pourcentage = ((float)stat_tranche / total_fichier) * 100.0;
+
+        if (mode == 'G' || mode == 'g') {
+            printf("Tranche %d - %d ans : parmi toutes les personnes impliquees dans un accident, %.2f%% sont des %s\n",debut, fin, pourcentage, nom_genre);
+        } else if (mode == 'C' || mode == 'c') {
+            printf("Tranche %d - %d ans : parmi toutes les personnes impliquees dans un accident, %.2f%% sont des %s \n",debut, fin, pourcentage, nom_cat);
+        } else{
+            printf("Tranche %d - %d ans : parmi toutes les personnes impliquees dans un accident, %.2f%% sont des %s-%s\n",debut, fin, pourcentage, nom_genre, nom_cat);
+        }
+
+        stat_globale += stat_tranche;
+    }
+
+    float ratio_global = ((float)stat_globale / total_fichier) * 100.0;
+    printf("\nTotal sur toutes les tranches : %.2f%% du fichier \n", ratio_global);
+
+    return ratio_global;
 }
 
 void libererListe(Chainon *p) {
@@ -278,69 +334,25 @@ void libererListe(Chainon *p) {
     }
 }
 
-void debug(Chainon *p) {
-    while (p != NULL) {
-        printf("Age %d : conducteur(H=%d, F=%d, A=%d)\n",p->age, p->nmb.conducteur.homme, p->nmb.conducteur.femme, p->nmb.conducteur.autre);
-        p = p->suivant;
-    }
-}
-
-
-
-void affiche_stat(Chainon *p){
-     if (p == NULL) {
-        printf("La liste est vide.\n");
-        return;
-    }
-    int tranche_dage=demander_tranche_age();
-    char genre = demander_genre();
-    char rep = demander_general(genre);
-    char cat='0';
-    if (rep == 'N' || rep == 'n') {
-        char cat = demander_cat();
-    }
-    int total_groupe = 0;
-    int total_tous = 0;
-    Chainon *courant=p;
-     int total_age = 0;
-    while (courant != NULL) {
-        total_groupe += Statistique_age(courant, &total_age, genre, rep, cat);
-        total_tous += total_age;
-        courant = courant->suivant;
-    }
-
-
-    if (total_groupe == 0) {
-        printf("Aucune personne ne correspond a ce choix.\n");
-        return;
-    }
-    float portion_cat=((float)total_groupe/total_tous)*100.0;//cast(transformer le temps d un calcul le type de la variable)
-    printf("le pourcentage de personne du groupe : %c -> %c impliquer dans un accident est %f  ",genre,cat,portion_cat);
-
-}
-
-
-
 int main(int argc, char **argv) {
-    if(argc!=3){
-		printf("\n erreur dans le nombre d'argument \n");
-		exit(1);
-	}
-    
-    FILE *f= fopen(argv[2],"r");
-	if(f==NULL){
-		printf("Erreur ouverture fichier \n");
-		exit(1);
-		
-	}
-    char temp[1000]; //pour ne pas lire la premiere ligne
-	fgets(temp,999,f);
+    if (argc != 3) {
+        printf("\nErreur dans le nombre d'arguments\n");
+        exit(1);
+    }
+
+    FILE *f = fopen(argv[2], "r");
+    if (f == NULL) {
+        printf("Erreur ouverture fichier\n");
+        exit(1);
+    }
+
+    char temp[1000]; // on skip la premiere ligne du fichier
+    fgets(temp, 999, f);
 
     Chainon *p = NULL;
     p = initialisation_Liste(p, f);
 
-
-    affiche_stat(p);
+    Statistique_tranche_age(p);
 
     fclose(f);
     libererListe(p);
