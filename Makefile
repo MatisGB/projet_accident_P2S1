@@ -12,7 +12,7 @@ AgeData.o : AgeData.c AgeData.h
 CrashData.o : CrashData.c CrashData.h
           gcc -o CrashData.o -c CrashData.c
 
-crashTech: YearData.o AgeData.o CrashData.o
+crashTech: main.o YearData.o AgeData.o CrashData.o
           gcc *.o -o crashTech
 
 clean: 
