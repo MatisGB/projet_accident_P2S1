@@ -35,5 +35,4 @@ int min3( int a, int b , int c);
 int max3( int a, int b, int c);
 int min(int a, int b);
 Vehicule * creationVehicule( int a , int b);
-Vehicule * insertDebut ( int a, int b, Vehicule *p1 );
-Vehicule * insertFin(int a, int b, Vehicule*pliste);
+Vehicule * insertTrie_id(int a, int b, Vehicule *pliste);
