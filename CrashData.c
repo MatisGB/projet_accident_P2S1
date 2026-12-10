@@ -41,6 +41,7 @@ Vehicule * creationVehicule( int a , int b){
   nouveau->purpose = a;
   nouveau->vehicule_id = b;
   nouveau->suivant = NULL;
+  nouveau->victimes = NULL;
   return nouveau;
 
 }
@@ -61,29 +62,57 @@ pArbre creationArbre(char* a, int b, int c){
 	return n;
 }
 
+Victime * ajoutVictime(Victime *pliste, int age, int genre, int type, int gravite){
+	Victime *nouveau = malloc(sizeof(Victime));
+	if(nouveau == NULL){
+		exit(1);
+	}
+	nouveau->age = age;
+	nouveau->genre = genre;
+	nouveau->type = type;
+	nouveau->gravite = gravite;
+	nouveau->suivant = pliste;   
+	return nouveau;
+}
+
+pArbre rechercheAVL(pArbre a, char *cle){ //cherche un accident dans l'AVL à partir de sa clé (chaine de caratere annee + id).
+	if(a == NULL){
+		return NULL;                       // pas trouvé
+	}
+	if(strcmp(cle, a->elmt) < 0){
+		return rechercheAVL(a->fg, cle);
+	}
+	if(strcmp(cle, a->elmt) > 0){
+		return rechercheAVL(a->fd, cle);
+	}
+	return a;                              // trouvé
+}
 
 
-pArbre insertionAVL(pArbre a, char *e, int *h, int x, int y) {
+pArbre insertionAVL(pArbre a, char *e, int *h, int purpose, int id) {
 	
     if (a == NULL) {
         *h = 1;
-        return creationArbre(e, x ,y);
+        return creationArbre(e, purpose ,id);
     }
     else if (strcmp(e , a->elmt)<0) {  // ( ici c'est < )mettre des strcmp pour comparer les chaines de caratere mais comment savoir si c'est superieur ou inferieur pour le mettre dans la bonne branche de l'AVL et faire les bonnes rotations
-        a->fg = insertionAVL(a->fg, e, h, x, y);
+        a->fg = insertionAVL(a->fg, e, h, purpose, id);
         *h = -*h;
     }
     else if (strcmp(e , a->elmt)>0) { // ici c'est > 
-        a->fd = insertionAVL(a->fd, e, h, x, y);
+        a->fd = insertionAVL(a->fd, e, h, purpose, id);
     }
-    else {
-        *h = 0;
-        rechercheVehicule(a->v, x);
-        // if(rechercheVehivule == NULL){
-        	//creer le vehicule
-        //}
-        return a;
-    }
+    else {   // l'accident existe déjà
+   		*h = 0;
+    	Vehicule *veh = rechercheVehicule(a->v, id);   // on cherche par l'identifiant
+    	if (veh == NULL) {                             // il n'existe pas : on le crée
+        	a->v = insertTrie_id(purpose, id, a->v);
+    	}
+    	else if (veh->purpose <= 0) {                  // il existe, sans trajet connu
+        	veh->purpose = purpose;
+    	}
+    	return a;
+	}
 
     if (*h != 0) {
         a->eq += *h;
@@ -104,29 +133,51 @@ pArbre insertionAVL(pArbre a, char *e, int *h, int x, int y) {
 }
 
 void afficheInfixe(pArbre a){
-    if(a!=NULL){
-        afficheInfixe(a->fg);
-        printf("%s eq=%d \n", a->elmt , a->eq);
-        afficheInfixe(a->fd);
-    }
-
+	if(a != NULL){
+		afficheInfixe(a->fg);
+		printf("Accident %s (eq=%d)\n", a->elmt, a->eq);
+		Vehicule *v = a->v;           // tête de la liste
+		while(v != NULL){
+			printf("   vehicule %d, trajet %d\n", v->vehicule_id, v->purpose);
+			Victime *p = v->victimes;
+				while(p != NULL){
+					printf("      age %d, genre %d, type %d, gravite %d\n", p->age, p->genre, p->type, p->gravite);
+					p = p->suivant;
+				}
+			v = v->suivant;
+		}
+		afficheInfixe(a->fd);
+	}
 }
 
-pArbre * initialisationAVL(FILE * f){
+pArbre initialisationAVL(FILE * f){
 	Arbre * a = NULL;
 	int e;
     	int l, m, n, o, p, q, r, s, t;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&l,&m,&n,&o,&p,&q,&r,&s,&t)==9){
 		char x[50];
 	 	intVersChaine(l, x,49) ; // avec l le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
-        	char y[50];
-         	intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
-        	char *nmb  = concatenerChaines(x, y);
-        	a=insertionAVL(a, nmb, &e, n, t);        
+        char y[50];
+        intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        char *nmb  = concatenerChaines(x, y);
+		if(nmb == NULL){                       
+    		exit(1);
+		}
+        a=insertionAVL(a, nmb, &e, t, n); 
+		pArbre acc = rechercheAVL(a, nmb);                  // l'accident de la ligne
+		Vehicule *veh = rechercheVehicule(acc->v, n);       // son véhicule
+		veh->victimes = ajoutVictime(veh->victimes, l - s, r, p, q);
+		free(nmb);       
 	}
+
+	if(!feof(f)){   // on n'est pas arrivé à la fin du fichier
+		printf("Erreur : format de ligne invalide dans le fichier\n");
+		exit(1);
+	}
+
 	printf("\n ---------------------\n");
-        afficheInfixe(a);
-	
+    afficheInfixe(a);
+	return a;
 }
 
 
