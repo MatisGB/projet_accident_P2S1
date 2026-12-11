@@ -20,4 +20,4 @@ crashTech: main.o YearData.o AgeData.o CrashData.o fonction_usuelle.o
 
 clean: 
 	rm crashTech
-          rm *.o
+	rm *.o
