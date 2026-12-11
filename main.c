@@ -14,15 +14,41 @@ int main(int argc, char **argv) {
         exit(1);
     }
 
-    char temp[1000]; // on skip la premiere ligne du fichier
-    fgets(temp, 999, f);
 
-    Chainon *p = NULL;
-    p = initialisation_Liste(p, f);
+    char temp[1000];
+	if(fgets(temp, 999, f) == NULL){   //pour ne pas lire la premiere ligne et pour verifier que le fichier n'est pas vide ( aide de l'IA)
+		printf("Erreur : fichier vide\n");
+		exit(1);
+	}
 
-    Statistique_tranche_age(p);
+
+    if (strcmp(argv[1], "CRASH_DATA") == 0) {//partie crash data
+    pArbre racine = initialisationAVL(f);
+	menu(racine);
+	libererAVL(racine);
 
     fclose(f);
     libererListe(p);
     return 0;
+}
+else if (strcmp(argv[1], "YEAR_DATA") == 0) {//partie year data
+    Annee donnee[TAILLE];
+    remplir_donnee(donnee,f);
+    char z=affiche_annee(donnee);
+    while (z== 'O'|| z=='o'){
+        z=affiche_annee(donnee);
+    }
+    printf(" ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-\n\n");	
+    printf("bonne journée !! \n\n");
+}
+else if (strcmp(argv[1], "AGE_DATA") == 0) { //partie age data
+    Chainon *p = NULL;
+    p = initialisation_Liste(p, f);
+    Statistique_tranche_age(p);
+}
+else {
+    printf("Erreur : mode inconnu, veuillez ecrire CRASH_DATA ou YEAR_DATA ou AGE_DATA selon ce que vous voulez consulter\n");
+    exit(1);
+}
+
 }
