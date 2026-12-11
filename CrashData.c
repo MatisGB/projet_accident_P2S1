@@ -300,7 +300,7 @@ void menu(pArbre racine){	//demande l'utilisateur ce qu'il veut rechercher
 			}
 			free(cle);
 		}
-	}while(annee != 0);
+	}while(annee <2005 || annee>2024);
 }
 
 
