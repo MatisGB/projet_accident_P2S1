@@ -83,7 +83,7 @@ char affiche_annee(Annee donnee[]){
 }
 
 
-int main(int argc,char **argv){
+/*int main(int argc,char **argv){
     Annee donnee[TAILLE];
 	if(argc!=3){
 		printf("\n erreur dans le nombre d'argument \n");
@@ -110,4 +110,4 @@ int main(int argc,char **argv){
     
 	fclose(f);
 	return 0;
-}
+}*/
