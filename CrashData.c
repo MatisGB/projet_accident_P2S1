@@ -335,7 +335,7 @@ int main(int argc, char ** argv){
 	}
 
 	if(strcmp(argv[1], "CRASH_DATA") != 0){   // verifie que les chaines sont identique pour ce mode ( aide de l'IA)
-		printf("Erreur : mode inconnu\n");
+		printf("Erreur : mode inconnu, veillez écrire CRASH_DATA ou YEAR_DATA ou AGE_DATA selon ce que vous voulez consultez\n");
 		exit(1);
 	}
 	    
