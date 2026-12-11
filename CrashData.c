@@ -275,43 +275,81 @@ void afficheAccident(pArbre acc){ // aide de lIA pour l'affichage
 	}
 }
 
+
+
 void menu(pArbre racine){	//demande l'utilisateur ce qu'il veut rechercher
-	int annee=0;
-	int id;
+	int annee = 0;
+	int id = 0;
+	int valide;
+	char rep = '0';
 	do{
-		printf("\ndonnez l'annee que vous voulez consulter ( tapez 0 pour quitter) : ");
-		if (scanf(" %d", &annee) != 1) {
-            		viderr_buffer();
-            		annee = 0;
-        	} else if (getchar() != '\n') {
-           		 viderr_buffer();
-            		annee = 0;
-       	 	}
-		if(annee >=2005 && annee<=2024){
-			printf("ID de l'accident : ");
-			if(scanf("%d", &id) != 1){
+		// saisie de l'année : on redemande tant qu'elle est invalide
+		do{
+			valide = 1;
+			printf("\ndonnez l'annee que vous voulez consulter (entre 2005 et 2024) : ");
+			if (scanf(" %d", &annee) != 1) {
+				viderr_buffer();
+				valide = 0;
+			} else if (getchar() != '\n') {
+				viderr_buffer();
+				valide = 0;
+			} else if (annee < 2005 || annee > 2024) {
+				valide = 0;
+			}
+			if (!valide) {
 				printf("Erreur : saisie invalide\n");
-				exit(1);
 			}
-			char x[50];
-			char y[50];
-			intVersChaine(annee, x, 49);
-			intVersChaine(id, y, 49);
-			char *cle = concatenerChaines(x, y);   // même clé que dans la lecture
-			if(cle == NULL){
-				exit(1);
+		}while(!valide);
+
+		// saisie de l'ID : on redemande tant qu'il est invalide
+		do{
+			valide = 1;
+			printf("ID de l'accident : ");
+			if (scanf(" %d", &id) != 1) {
+				viderr_buffer();
+				valide = 0;
+			} else if (getchar() != '\n') {
+				viderr_buffer();
+				valide = 0;
 			}
-			pArbre acc = rechercheAVL(racine, cle);
-			if(acc == NULL){
-				printf("Aucun accident ne correspond\n");
+			if (!valide) {
+				printf("Erreur : saisie invalide\n");
 			}
-			else{
-				afficheAccident(acc);
-			}
-			free(cle);
+		}while(!valide);
+
+		char x[50];
+		char y[50];
+		intVersChaine(annee, x, 49);
+		intVersChaine(id, y, 49);
+		char *cle = concatenerChaines(x, y);   // même clé que dans la lecture
+		if(cle == NULL){
+			exit(1);
 		}
-	}while(annee!=0);
+		pArbre acc = rechercheAVL(racine, cle);
+		if(acc == NULL){
+			printf("Aucun accident ne correspond\n");
+		}
+		else{
+			afficheAccident(acc);
+		}
+		free(cle);
+
+		// on demande s'il veut recommencer ou arrêter
+		do{
+			printf("\nVoulez-vous consulter une autre annee ? (repondez par O pour oui ou N pour non)\n");
+			if (scanf(" %c", &rep) != 1) {
+				viderr_buffer();
+				rep = '0';
+			} else if (getchar() != '\n') {
+				viderr_buffer();
+				rep = '0';
+			}
+		}while(rep != 'O' && rep != 'o' && rep != 'N' && rep != 'n');
+
+	}while(rep == 'O' || rep == 'o');
 }
+
+
 
 
 void libererAVL(pArbre a){			// libère tout l'AVL : sous-arbres, victimes, véhicules, puis le nœud
@@ -336,4 +374,3 @@ void libererAVL(pArbre a){			// libère tout l'AVL : sous-arbres, victimes, véh
 		free(a);          // le nœud
 	}
 }
-
