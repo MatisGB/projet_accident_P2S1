@@ -28,7 +28,7 @@ typedef struct arbre {
 
 typedef Arbre* pArbre;
 
-void afficheInfixe(pArbre a);
+//void afficheInfixe(pArbre a);
 pArbre initialisationAVL(FILE * f);
 char* concatenerChaines( char *str1, char *str2);
 void intVersChaine(int nombre, char *str, size_t tailleMax);
@@ -49,3 +49,10 @@ Vehicule * rechercheVehicule(Vehicule * pliste, int id);
 
 Victime * ajoutVictime(Victime *pliste, int age, int genre, int type, int gravite);
 pArbre rechercheAVL(pArbre a, char *cle);
+void afficheAccident(pArbre acc);
+void menu(pArbre racine);
+void libererAVL(pArbre a);
+void afficheType(int type);
+void afficheGenre(int genre);
+void afficheGravite(int gravite);
+void afficheTrajet(int purpose);
