@@ -327,7 +327,7 @@ void libererAVL(pArbre a){			// libère tout l'AVL : sous-arbres, victimes, véh
 	}
 }
 
-int main(int argc, char ** argv){
+/*int main(int argc, char ** argv){
 	if(argc!=3){
 			
 		printf("\n erreur dans le nombre d'argument \n");
@@ -359,4 +359,4 @@ int main(int argc, char ** argv){
 
 	fclose(f);  
 	return 0;
-}
+}*/
