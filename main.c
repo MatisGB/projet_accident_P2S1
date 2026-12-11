@@ -3,7 +3,7 @@
 #include "CrashData.h"
 
 int main(int argc, char **argv) {
-    if (argc != 3) {
+	if (argc != 3) {
         printf("\nErreur dans le nombre d'arguments\n");
         exit(1);
     }
@@ -26,29 +26,28 @@ int main(int argc, char **argv) {
     pArbre racine = initialisationAVL(f);
 	menu(racine);
 	libererAVL(racine);
-
-    fclose(f);
-    libererListe(p);
+	}
+	else if (strcmp(argv[1], "YEAR_DATA") == 0) {//partie year data
+    	Annee donnee[TAILLE];
+    	remplir_donnee(donnee,f);
+    	char z=affiche_annee(donnee);
+    	while (z== 'O'|| z=='o'){
+        	z=affiche_annee(donnee);
+    	}
+    	printf(" ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-\n\n");	
+   	 printf("bonne journée !! \n\n");
+	}
+	else if (strcmp(argv[1], "AGE_DATA") == 0) { //partie age data
+    	Chainon *p = NULL;
+    	p = initialisation_Liste(p, f);
+    	Statistique_tranche_age(p);
+		libererListe(p);
+	}
+	else {
+    	printf("Erreur : mode inconnu, veuillez ecrire CRASH_DATA ou YEAR_DATA ou AGE_DATA selon ce que vous voulez consulter\n");
+    	exit(1);
+	}
+	fclose(f);
     return 0;
-}
-else if (strcmp(argv[1], "YEAR_DATA") == 0) {//partie year data
-    Annee donnee[TAILLE];
-    remplir_donnee(donnee,f);
-    char z=affiche_annee(donnee);
-    while (z== 'O'|| z=='o'){
-        z=affiche_annee(donnee);
-    }
-    printf(" ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-\n\n");	
-    printf("bonne journée !! \n\n");
-}
-else if (strcmp(argv[1], "AGE_DATA") == 0) { //partie age data
-    Chainon *p = NULL;
-    p = initialisation_Liste(p, f);
-    Statistique_tranche_age(p);
-}
-else {
-    printf("Erreur : mode inconnu, veuillez ecrire CRASH_DATA ou YEAR_DATA ou AGE_DATA selon ce que vous voulez consulter\n");
-    exit(1);
-}
 
 }
