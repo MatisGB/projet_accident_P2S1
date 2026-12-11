@@ -1,6 +1,5 @@
 #include "CrashData.h"
 
-
 Vehicule * rechercheVehicule(Vehicule * pliste, int id){
 	Vehicule * n = pliste;
 	int d ;
@@ -132,7 +131,7 @@ pArbre insertionAVL(pArbre a, char *e, int *h, int purpose, int id) {
     return a;
 }
 
-void afficheInfixe(pArbre a){
+/*void afficheInfixe(pArbre a){
 	if(a != NULL){
 		afficheInfixe(a->fg);
 		printf("Accident %s (eq=%d)\n", a->elmt, a->eq);
@@ -148,7 +147,7 @@ void afficheInfixe(pArbre a){
 		}
 		afficheInfixe(a->fd);
 	}
-}
+}*/
 
 pArbre initialisationAVL(FILE * f){
 	Arbre * a = NULL;
@@ -158,7 +157,7 @@ pArbre initialisationAVL(FILE * f){
 		char x[50];
 	 	intVersChaine(l, x,49) ; // avec l le premiere colone du tableau ( année ) et x la chaine de caractere qui correspond à cette année 
         char y[50];
-        intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( vdhicule ID ) et y la chaine de caractere qui correspond au vehicule ID 
+        intVersChaine(m, y, 49) ; // avec m la deuxieme colone du tableau ( colision ID ) et y la chaine de caractere qui correspond au vehicule ID 
         char *nmb  = concatenerChaines(x, y);
 		if(nmb == NULL){                       
     		exit(1);
@@ -175,18 +174,168 @@ pArbre initialisationAVL(FILE * f){
 		exit(1);
 	}
 
-	printf("\n ---------------------\n");
-    afficheInfixe(a);
+	
 	return a;
 }
 
+void afficheType(int type){
+	if(type == 1){ 
+		printf("conducteur");
+	}
+	else if(type == 2){ 
+		printf("passager"); 
+	}
+	else if(type == 3){ 
+		printf("piéton"); 
+	}
+	else{ 
+		printf("type inconnu"); 
+	}
+}
+
+void afficheGenre(int genre){
+	if(genre == 1){ 
+		printf("homme"); 
+	}
+	else if(genre == 2){ 
+		printf("femme"); 
+	}
+	else{ 
+		printf("genre non relevé"); 
+	}
+}
+
+void afficheGravite(int gravite){
+	if(gravite == 1){ 
+		printf("indemne");
+	}
+	else if(gravite == 2){ 
+		printf("tué"); 
+	}
+	else if(gravite == 3){ 
+		printf("blessé grave"); 
+	}
+	else if(gravite == 4){ 
+		printf("blessé léger"); 
+	}
+	else{ 
+		printf("gravité inconnue"); 
+	}
+}
+
+void afficheTrajet(int purpose){
+	if(purpose <= 0){ 
+		printf("non renseigné"); 
+	}   
+	else if(purpose == 1){ 
+		printf("domicile - travail"); 
+	}
+	else if(purpose == 2){ 
+		printf("domicile - école"); 
+	}
+	else if(purpose == 3){ 
+		printf("courses"); 
+	}
+	else if(purpose == 4){ 
+		printf("déplacement professionnel"); 
+	}
+	else if(purpose == 5){ 
+		printf("loisirs"); 
+	}
+	else{ 
+		printf("autre"); 
+	}                    
+}
+
+// affiche les véhicules d'un accident et les victimes de chacun
+void afficheAccident(pArbre acc){
+	Vehicule *v = acc->v;
+	while(v != NULL){ 		// boucle sur les vehicules
+		printf("\nVéhicule %d - trajet : ", v->vehicule_id);
+		afficheTrajet(v->purpose);
+		printf("\n");
+		Victime *vic = v->victimes;
+		while(vic != NULL){			// boucle sur les victimes 
+			printf("   - ");
+			afficheType(vic->type);
+			printf(", ");
+			afficheGenre(vic->genre);
+			printf(", %d ans, ", vic->age);
+			afficheGravite(vic->gravite);
+			printf("\n");
+			vic = vic->suivant;
+		}
+		v = v->suivant;
+	}
+}
+
+void menu(pArbre racine){	//demande l'utilisateur ce qu'il veut rechercher
+	int annee, id;
+	do{
+		printf("\nAnnee (0 pour quitter) : ");
+		if(scanf("%d", &annee) != 1){      // l'utilisateur a tapé autre chose qu'un nombre
+			printf("Erreur : saisie invalide\n");
+			exit(1);
+		}
+		if(annee != 0){
+			printf("ID de l'accident : ");
+			if(scanf("%d", &id) != 1){
+				printf("Erreur : saisie invalide\n");
+				exit(1);
+			}
+			char x[50];
+			char y[50];
+			intVersChaine(annee, x, 49);
+			intVersChaine(id, y, 49);
+			char *cle = concatenerChaines(x, y);   // même clé que dans la lecture
+			if(cle == NULL){
+				exit(1);
+			}
+			pArbre acc = rechercheAVL(racine, cle);
+			if(acc == NULL){
+				printf("Aucun accident ne correspond\n");
+			}
+			else{
+				afficheAccident(acc);
+			}
+			free(cle);
+		}
+	}while(annee != 0);
+}
 
 
+void libererAVL(pArbre a){			// libère tout l'AVL : sous-arbres, victimes, véhicules, puis le nœud
+	if(a != NULL){
+		libererAVL(a->fg);
+		libererAVL(a->fd);
 
+		Vehicule *v = a->v;
+		while(v != NULL){
+			Victime *vic = v->victimes;
+			while(vic != NULL){
+				Victime *tmpVic = vic;    // on garde l'adresse
+				vic = vic->suivant;       // on avance
+				free(tmpVic);             // puis on libère
+			}
+			Vehicule *tmpV = v;
+			v = v->suivant;
+			free(tmpV);
+		}
+
+		free(a->elmt);    // la clé
+		free(a);          // le nœud
+	}
+}
 
 int main(int argc, char ** argv){
 	if(argc!=3){
+			
 		printf("\n erreur dans le nombre d'argument \n");
+		exit(1);
+	}
+
+	if(strcmp(argv[1], "CRASH_DATA") != 0){   // verifie que les chaines sont identique pour ce mode ( aide de l'IA)
+		printf("Erreur : mode inconnu\n");
 		exit(1);
 	}
 	    
@@ -197,31 +346,17 @@ int main(int argc, char ** argv){
 	}
 	
 	char temp[1000]; //pour ne pas lire la premiere ligne
-	fgets(temp,999,f);
+	if(fgets(temp, 999, f) == NULL){   //pour ne pas lire la premiere ligne et pour verifier que le fichier n'est pas vide ( aide de l'IA)
+		printf("Erreur : fichier vide\n");
+		exit(1);
+	}
 	
 	
-	int a;
-	char chaineA[20];	// Tableau assez grand pour stocker un int standard
-	int i;
-	char chaineI[20];
-	/*do{
-		printf("quelle année voulez vous consulter ?");
-		scanf("%d", &a);
-	}while(a<2005 || a>2024);
-	intVersChaine(a, chaineA, sizeof(chaineA));
-	//do{
-		printf("donnez l'ID de l'accident dont vous voulez le recapitulatif");
-		scanf("%d", &i);
-	//}while(rechercheAVL  ); //a faire
-	intVersChaine(i, chaineI, sizeof(chaineI));
-	
-	char *resultat = concatenerChaines(chaineA, chaineI);
-	if (resultat != NULL) {
-        printf("%s\n", resultat); 
-        free(resultat);
-    }
-	*/
-	initialisationAVL( f);
+	pArbre racine = initialisationAVL(f);
+	menu(racine);
+	libererAVL(racine);
 
+
+	fclose(f);  
 	return 0;
 }
