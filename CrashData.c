@@ -1,5 +1,11 @@
 #include "CrashData.h"
 
+
+void viderr_buffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
 Vehicule * rechercheVehicule(Vehicule * pliste, int id){
 	Vehicule * n = pliste;
 	int d ;
@@ -248,7 +254,7 @@ void afficheTrajet(int purpose){
 }
 
 // affiche les véhicules d'un accident et les victimes de chacun
-void afficheAccident(pArbre acc){
+void afficheAccident(pArbre acc){ // aide de lIA pour l'affichage 
 	Vehicule *v = acc->v;
 	while(v != NULL){ 		// boucle sur les vehicules
 		printf("\nVéhicule %d - trajet : ", v->vehicule_id);
@@ -270,14 +276,18 @@ void afficheAccident(pArbre acc){
 }
 
 void menu(pArbre racine){	//demande l'utilisateur ce qu'il veut rechercher
-	int annee, id;
+	int annee=0;
+	int id;
 	do{
-		printf("\nAnnee (0 pour quitter) : ");
-		if(scanf("%d", &annee) != 1){      // l'utilisateur a tapé autre chose qu'un nombre
-			printf("Erreur : saisie invalide\n");
-			exit(1);
-		}
-		if(annee != 0){
+		printf("\ndonnez l'annee que vous voulez consulter ( tapez 0 pour quitter) : ");
+		if (scanf(" %d", &annee) != 1) {
+            		viderr_buffer();
+            		annee = 0;
+        	} else if (getchar() != '\n') {
+           		 viderr_buffer();
+            		annee = 0;
+       	 	}
+		if(annee >=2005 && annee<=2024){
 			printf("ID de l'accident : ");
 			if(scanf("%d", &id) != 1){
 				printf("Erreur : saisie invalide\n");
@@ -300,7 +310,7 @@ void menu(pArbre racine){	//demande l'utilisateur ce qu'il veut rechercher
 			}
 			free(cle);
 		}
-	}while(annee <2005 || annee>2024);
+	}while(annee!=0);
 }
 
 
@@ -327,36 +337,3 @@ void libererAVL(pArbre a){			// libère tout l'AVL : sous-arbres, victimes, véh
 	}
 }
 
-/*int main(int argc, char ** argv){
-	if(argc!=3){
-			
-		printf("\n erreur dans le nombre d'argument \n");
-		exit(1);
-	}
-
-	if(strcmp(argv[1], "CRASH_DATA") != 0){   // verifie que les chaines sont identique pour ce mode ( aide de l'IA)
-		printf("Erreur : mode inconnu, veillez écrire CRASH_DATA ou YEAR_DATA ou AGE_DATA selon ce que vous voulez consultez\n");
-		exit(1);
-	}
-	    
-	FILE *f= fopen(argv[2],"r");
-	if(f==NULL){
-		printf("Erreur ouverture fichier \n");
-		exit(1);	
-	}
-	
-	char temp[1000]; //pour ne pas lire la premiere ligne
-	if(fgets(temp, 999, f) == NULL){   //pour ne pas lire la premiere ligne et pour verifier que le fichier n'est pas vide ( aide de l'IA)
-		printf("Erreur : fichier vide\n");
-		exit(1);
-	}
-	
-	
-	pArbre racine = initialisationAVL(f);
-	menu(racine);
-	libererAVL(racine);
-
-
-	fclose(f);  
-	return 0;
-}*/
