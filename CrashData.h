@@ -46,6 +46,7 @@ int min(int a, int b);
 Vehicule * creationVehicule( int a , int b);
 Vehicule * insertTrie_id(int a, int b, Vehicule *pliste);
 Vehicule * rechercheVehicule(Vehicule * pliste, int id);
+void viderr_buffer();
 
 Victime * ajoutVictime(Victime *pliste, int age, int genre, int type, int gravite);
 pArbre rechercheAVL(pArbre a, char *cle);
