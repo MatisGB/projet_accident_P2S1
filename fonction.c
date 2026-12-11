@@ -1,4 +1,4 @@
-#include "crashData.h"
+#include "CrashData.h"
 
 int max(int a, int b){
 	if(a>b){
@@ -93,8 +93,8 @@ pArbre equilibrage ( pArbre a){
 }
 
 
-// Fonction pour concaténer deux chaînes
-char* concatenerChaines( char *str1, char *str2) {
+
+char* concatenerChaines( char *str1, char *str2) {		// Fonction pour concaténer deux chaînes (aide de l'IA et de la professeure )
     if (str1 == NULL || str2 == NULL) {
         return NULL;
     }
@@ -117,7 +117,7 @@ char* concatenerChaines( char *str1, char *str2) {
 
 
 
-// Fonction qui prend un int et le convertit en chaîne de caractères
-void intVersChaine(int nombre, char *str, size_t tailleMax) {
+
+void intVersChaine(int nombre, char *str, size_t tailleMax) {		// Fonction qui prend un int et le convertit en chaîne de caractères (aide de l'IA et de la professeure)
     snprintf(str, tailleMax, "%d", nombre);
 }
