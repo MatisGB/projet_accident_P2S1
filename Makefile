@@ -13,7 +13,7 @@ CrashData.o : CrashData.c CrashData.h
           gcc -o CrashData.o -c CrashData.c
 
 fonction_usuelle.o : fonction_usuelle.c CrashData.h
-          gcc -o fonction.o -c fonction_usuelle.c
+          gcc -o fonction_usuelle.o -c fonction_usuelle.c
 
 crashTech: main.o YearData.o AgeData.o CrashData.o fonction_usuelle.o
           gcc *.o -o crashTech
