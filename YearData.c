@@ -5,17 +5,7 @@
 void vide_buffer(){  
     while(getchar()!='\n');
 }
-int max(int a ,int b ){
-    if(a>b){
-        return a;
-    }
-    else{
 
-        return b;
-    }
-
-    
-}
 
 // fonction qui intialise le tableau et qui implemente le tableau en fonction de la gravitée de l'accident et de son année 
 
@@ -76,7 +66,7 @@ char affiche_annee(Annee donnee[]){
     printf("\nVoulez-vous consulter une autre année ?(repondez par O pour oui ou N pour non)\n");
    
     scanf("%c",&z);
-     vide_buffer();
+    vide_buffer();
     }while(z!='O' && z!='N' && z!='o' && z!= 'n');
 
     return z;
