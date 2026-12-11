@@ -75,7 +75,7 @@ Chainon *creationChainon(int age) {
 int demander_tranche_age() {
     int tr_age = 0;
     do {
-        printf("Quel ecart de tranche d'age voulez-vous consulter ? (donnez un nombre d'annees superieur a 0) : ");
+        printf("Quel ecart de tranche d'age voulez-vous consulter ? (donnez un nombre d'annees superieur a 0 et inferieur a 100) : ");
         if (scanf("%d", &tr_age) != 1) {
             vider_buffer();
             tr_age = 0;
@@ -83,7 +83,7 @@ int demander_tranche_age() {
             vider_buffer();
             tr_age = 0;
         }
-    } while (tr_age <= 0);
+    } while (tr_age <= 0 || tr_age>100);
     return tr_age;
 }
 
@@ -333,6 +333,5 @@ void libererListe(Chainon *p) {
         p = suivant;
     }
 }
-
 
 
