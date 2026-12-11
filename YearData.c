@@ -47,15 +47,20 @@ void remplir_donnee(Annee tab[],FILE * f){
  // fonction qui demande à l'utilisateur quelles statistiques il souhaite obtenir et qui les affiche
 
 char affiche_annee(Annee donnee[]){
-    int annee;
-    char z;
+    int annee=0;
+    char rep='0';
     printf("\n ~-~-~-~-~- BONJOUR ! ~-~-~-~-~-");
     printf("\n\nGrâce à ce programme, vous allez pouvoir voir, pour une année donnée, les statistiques de tous les accidents de la route de cette année. \n\nNous allons vous donnez les statistiques suivantes : \n\t~ nombre total de personnes ressorties indemne de ces accidents. \n\t~ nombre total de personnes mortes dans ces accidents. \n\t~ nombre total de personnes ressorties avec des blessures graves de ces accidents. \n\t~ nombre total de personnes ressorties avec des blessures legères de ces accidents.\n \n");
     
     do{
     printf("De quelle année voulez-vous obtenir les statistique ? ");
-    scanf("%d",&annee);
-    vide_buffer();
+    if (scanf(" %d", &annee) != 1) {
+            vide_buffer();
+            annee = 0;
+        } else if (getchar() != '\n') {
+            vide_buffer();
+            annee = 0;
+        }
     }while(annee<2005 || annee>2024);
     
     printf(" \n ~-~-~-~-~- année %d ~-~-~-~-~-\n\n", annee);
@@ -64,12 +69,18 @@ char affiche_annee(Annee donnee[]){
     printf(" \n ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-\n\n");
     do{
     printf("\nVoulez-vous consulter une autre année ?(repondez par O pour oui ou N pour non)\n");
-   
-    scanf("%c",&z);
-    vide_buffer();
-    }while(z!='O' && z!='N' && z!='o' && z!= 'n');
+  
+    if (scanf(" %c", &rep) != 1) {
+            vide_buffer();
+            rep = '0';
+        } else if (getchar() != '\n') {
+            vide_buffer();
+            rep = '0';
+        }
 
-    return z;
+    }while(rep!='O' && rep!='N' && rep!='o' && rep!= 'n');
+
+    return rep;
 }
 
 
