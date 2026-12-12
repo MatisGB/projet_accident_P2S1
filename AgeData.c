@@ -250,7 +250,7 @@ Chainon *initialisation_Liste(Chainon *p, FILE *f) { // initialise la liste de b
     return p;
 }
 
-float Statistique_tranche_age(Chainon *p) { 
+float Statistique_tranche_age(Chainon *p) { // demande à l'utilisateur ce qu il veut etudier puis calcule les statistiques par tranche d'age du groupe demandé
     if (p == NULL) {
         printf("La liste est vide.\n");
         return 0.0;
@@ -258,10 +258,10 @@ float Statistique_tranche_age(Chainon *p) {
 
     char general = demander_general();
     char mode = 'D'; 
-    char genre = '0';
+    char genre = '0'; // on initialise avec une valeur aleatoire pour utiliser apres 
     char categorie = '0';
 
-    if (general == 'O' || general == 'o') {
+    if (general == 'O' || general == 'o') { // pour savoir si on veut etudier le genre ou general ou la categorie en general
         mode = demander_choix_general();
         if (mode == 'G' || mode == 'g') {
             genre = demander_genre();
@@ -296,7 +296,7 @@ float Statistique_tranche_age(Chainon *p) {
 
     printf("\n--- Statistiques par tranche d'age (ecart de %d ans) ---\n", tr_age);
 
-    while (courant != NULL) {
+    while (courant != NULL) { // permet de faire les statistique sur une unique tranche d age donc on calcul le debut et la fin de la tranche puis on change de chainon etc 
         int debut = (courant->age / tr_age) * tr_age;
         int fin = debut + tr_age - 1;
         int stat_tranche = 0;
@@ -306,9 +306,9 @@ float Statistique_tranche_age(Chainon *p) {
             courant = courant->suivant;
         }
 
-        float pourcentage = ((float)stat_tranche / total_fichier) * 100.0;
+        float pourcentage = ((float)stat_tranche / total_fichier) * 100.0; // calcul les stat de la tranche 
 
-        if (mode == 'G' || mode == 'g') {
+        if (mode == 'G' || mode == 'g') { // affichage des stats
             printf("Tranche %d - %d ans : parmi toutes les personnes impliquees dans un accident, %.2f%% sont des %s\n",debut, fin, pourcentage, nom_genre);
         } else if (mode == 'C' || mode == 'c') {
             printf("Tranche %d - %d ans : parmi toutes les personnes impliquees dans un accident, %.2f%% sont des %s \n",debut, fin, pourcentage, nom_cat);
@@ -319,7 +319,7 @@ float Statistique_tranche_age(Chainon *p) {
         stat_globale += stat_tranche;
     }
 
-    float ratio_global = ((float)stat_globale / total_fichier) * 100.0;
+    float ratio_global = ((float)stat_globale / total_fichier) * 100.0; // donen le ratio global des differente tranche additionné par rapport aux total
     printf("\nTotal sur toutes les tranches : %.2f%% du fichier \n", ratio_global);
 
     return ratio_global;
