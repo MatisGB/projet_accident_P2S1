@@ -6,23 +6,18 @@ Ici, on t'explique tout pour consulter les statistiques d'accidents de la route 
 
 Ouvre ton terminal Linux dans le dossier du projet et tape :
 
-1. Pour compiler tous les fichiers d'un coup : `make`
-2. Pour lancer le programme : `./crashTech MODE fichier.csv`
+1. Pour compiler tous les fichiers d'un coup : make
+2. Pour lancer le programme : ./crashTech MODE fichier.csv
 
 Le programme attend trois éléments dans cet ordre :
 
-- `./crashTech` : l'exécutable
-- `MODE` : le mode choisi (`YEAR_DATA`, `AGE_DATA` ou `CRASH_DATA`)
-- `fichier.csv` : le fichier de données à analyser
-
-Exemples :
-
-./crashTech YEAR_DATA cy_crash_tech_small_shuffled.csv
-./crashTech AGE_DATA cy_crash_tech_small_shuffled.csv
-./crashTech CRASH_DATA cy_crash_tech_big_shuffled.csv
+- ./crashTech : l'exécutable
+- MODE : le mode choisi (YEAR_DATA, AGE_DATA ou CRASH_DATA)
+- fichier.csv : le fichier de données à analyser
 
 
-Si tu veux nettoyer les fichiers temporaires après avoir joué : `make clean`
+
+Si tu veux nettoyer les fichiers temporaires après avoir joué : make clean
 
 ## C'EST QUOI CRASH TECH ?
 
