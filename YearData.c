@@ -87,6 +87,4 @@ char affiche_annee(Annee donnee[]){
 
 
     
-	fclose(f);
-	return 0;
-}*/
+
