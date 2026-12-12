@@ -2,13 +2,13 @@
 #include "AgeData.h"
 #include "CrashData.h"
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv) { // si trop ou pas assez d'argument lors de l'execution , ne marche pas
 	if (argc != 3) {
         printf("\nErreur dans le nombre d'arguments\n");
         exit(1);
     }
 
-    FILE *f = fopen(argv[2], "r");
+    FILE *f = fopen(argv[2], "r"); // ouvre le fichier
     if (f == NULL) {
         printf("Erreur ouverture fichier\n");
         exit(1);
@@ -16,12 +16,12 @@ int main(int argc, char **argv) {
 
 
     char temp[1000];
-	if(fgets(temp, 999, f) == NULL){   //pour ne pas lire la premiere ligne et pour verifier que le fichier n'est pas vide ( aide de l'IA)
+	if(fgets(temp, 999, f) == NULL){   //pour ne pas lire la premiere ligne et pour verifier que le fichier n'est pas vide
 		printf("Erreur : fichier vide\n");
 		exit(1);
 	}
 
-
+	// en fonction de ce qui est marque apres l'executable on fait le mode demandé, si aucun des trois est marqué il y aura une erreur 
     if (strcmp(argv[1], "CRASH_DATA") == 0) {//partie crash data
     pArbre racine = initialisationAVL(f);
 	menu(racine);
