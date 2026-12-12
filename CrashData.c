@@ -6,7 +6,7 @@ void viderr_buffer() {
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-Vehicule * rechercheVehicule(Vehicule * pliste, int id){
+Vehicule * rechercheVehicule(Vehicule * pliste, int id){ //recherche un vehicule dans la liste 
 	Vehicule * n = pliste;
 	int d ;
 	while( n != NULL){
@@ -19,7 +19,7 @@ Vehicule * rechercheVehicule(Vehicule * pliste, int id){
 	return NULL;
 }
 
-Vehicule * insertTrie_id(int a, int b, Vehicule *pliste){
+Vehicule * insertTrie_id(int a, int b, Vehicule *pliste){ // insert les chainons en fonction des ID
   Vehicule *n = creationVehicule(a,b);   // a = purpose, b = id
 
   if(pliste == NULL || b < pliste->vehicule_id){   // vide ou début
@@ -155,7 +155,7 @@ pArbre insertionAVL(pArbre a, char *e, int *h, int purpose, int id) {
 	}
 }*/
 
-pArbre initialisationAVL(FILE * f){
+pArbre initialisationAVL(FILE * f){ // coeur du programme avec insertion AVL
 	Arbre * a = NULL;
 	int e;
     	int l, m, n, o, p, q, r, s, t;
