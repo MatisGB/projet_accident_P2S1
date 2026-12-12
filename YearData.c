@@ -9,11 +9,11 @@ void vide_buffer(){
 
 // fonction qui intialise le tableau et qui implemente le tableau en fonction de la gravitée de l'accident et de son année 
 
-void remplir_donnee(Annee tab[],FILE * f){ 
+void remplir_donnee(Annee tab[],FILE * f){ // remplis les donnée du tableau grace au fichier
      int annee;
      int maximum=0;
     int a,b,c,d,e,w,g,h,i;
-    for(int i=0;i<20;i++){
+    for(int i=0;i<20;i++){ // initialisation des valeurs a 0 ,une case correspond a une année
     tab[i].accident=0 ;
     tab[i].indemne=0 ;
     tab[i].tue=0 ;
@@ -84,29 +84,7 @@ char affiche_annee(Annee donnee[]){
 }
 
 
-/*int main(int argc,char **argv){
-    Annee donnee[TAILLE];
-	if(argc!=3){
-		printf("\n erreur dans le nombre d'argument \n");
-		exit(1);
-	}
-	FILE *f= fopen(argv[2],"r");
-	if(f==NULL){
-		printf("Erreur ouverture fichier \n");
-		exit(1);
-		
-	}
-	
-	char temp[1000];
-	fgets(temp,999,f);
-    	
-    remplir_donnee(donnee,f);
-   char z=affiche_annee(donnee);
-    while (z== 'O'|| z=='o'){
-        z=affiche_annee(donnee);
-    }
-    printf(" ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-\n\n");	
-    printf("bonne journée !! \n\n");
+
 
     
 	fclose(f);
