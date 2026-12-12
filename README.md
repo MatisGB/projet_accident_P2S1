@@ -30,7 +30,7 @@ Tu choisis une année entre 2005 et 2024, et on t'affiche :
 - le nombre total d'accidents de cette année
 - le nombre de personnes indemnes, tuées, blessées gravement et blessées légèrement
 
-Tu peux ensuite consulter une autre année (réponds `O` pour oui, `N` pour non).
+Tu peux ensuite consulter une autre année (réponds O pour oui, N pour non).
 
 ### AGE_DATA : les stats par tranche d'âge
 
@@ -48,7 +48,7 @@ Tu donnes l'année (entre 2005 et 2024) puis l'identifiant de l'accident. On t'a
 - les véhicules impliqués et leur type de trajet (domicile-travail, loisirs, etc.)
 - les victimes de chaque véhicule : type (conducteur, passager, piéton), genre, âge et gravité
 
-Tu peux ensuite rechercher un autre accident (réponds `O` pour oui, `N` pour non).
+Tu peux ensuite rechercher un autre accident (réponds O pour oui, N pour non).
 
 Bon à savoir : si tu tapes une saisie invalide (une lettre à la place d'un nombre, par exemple), le programme ne plante pas, il te repose simplement la question.
 
